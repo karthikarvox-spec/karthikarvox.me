@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karthikeyan S: visual designer for AI presentation tools</title>
+<meta name="description" content="Senior visual designer in Bengaluru who builds slide component systems, brand moods and the AI pipeline that turns design references into production templates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karthikeyan S: visual designer for AI presentation tools">
+<meta property="og:description" content="Slide component systems, brand moods and AI-built templates at Presentations.ai.">
+<meta property="og:image" content="https://karthikarvox.me/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://karthikarvox.me/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #eef2f7; --p-ink: #1b1f4b; --p-muted: #454b69;
+  --p-accent: #3b5bdb; --p-accent-ink: #ffffff; --p-action: #3b5bdb; --p-action-ink: #ffffff;
+  --p-inv-bg: #1b1f4b; --p-inv-surface: #272d57; --p-inv-ink: #ffffff; --p-inv-muted: #9fa4b8;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #1b1f4b; --p-inv-action: #ffffff; --p-inv-action-ink: #1b1f4b;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+<link rel="stylesheet" href="assets/scenes/scenes.css">
+<link rel="stylesheet" href="assets/scenes/product-assembles-into-its-action/scene.css">
+<style>
+  /* page CSS: only inside visuals, plus the card group's --p-h and the tablet height rules layout-v4.md allows */
+  .kx { --kx-coral: #e5484d; --kx-amber: #f5b82e; }
+  .kx-win { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: 13px;
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 12px 32px -16px color-mix(in oklab, var(--ink) 25%, transparent); }
+  .kx-win__bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .kx-win__bar .sp { flex: 1; }
+  .kx-win__dots { display: inline-flex; gap: 5px; } .kx-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .kx-svg { display: block; width: 100%; height: auto; }
+  .kx-svg [data-step] { transform-box: fill-box; transform-origin: center; }
+  /* the scene's screen: the same slide, one row per part */
+  .kx-screen .pa__row { padding: 10px 18px; }
+  .kx .kx-screen > .pa__row:first-child { padding-top: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--muted); }
+  .kx-screen .pa__row:first-child b { color: var(--ink); font-weight: 500; }
+  .kx-screen .pa__row--action { padding: 16px 18px 18px; }
+  .kx-title { display: grid; gap: 8px; } .kx-title i { display: block; height: 14px; width: 46%; border-radius: 7px; background: var(--ink); } .kx-title i + i { width: 28%; height: 8px; background: var(--line); }
+  .kx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .kx-card { background: var(--surface); border-radius: var(--r-sm); padding: 14px; display: grid; gap: 8px; align-content: start; }
+  .kx-card b { display: block; width: 12px; height: 12px; border-radius: 50%; margin-bottom: 4px; background: var(--accent); }
+  .kx-card b.is-coral { background: var(--kx-coral); } .kx-card b.is-amber { background: var(--kx-amber); }
+  .kx-card i { display: block; height: 7px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 12%, transparent); } .kx-card i + i { width: 60%; }
+  .kx-chart { display: flex; align-items: flex-end; gap: 10px; height: 72px; padding: 0 4px; border-bottom: 2px solid var(--line); }
+  .kx-chart i { flex: 1; height: calc(var(--h) * 100%); border-radius: 4px 4px 0 0; background: var(--accent); opacity: .35; }
+  .kx-chart i.is-hi { opacity: 1; } .kx-chart i.is-coral { background: var(--kx-coral); opacity: 1; }
+  .kx-tray { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kx-tray span { font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .kx-tray span.is-on { background: var(--ink); color: var(--bg); }
+  .kx-state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  .kx-state i { width: 8px; height: 8px; border-radius: 50%; background: #0f9d6e; }
+  /* the tools: one row of chips, each a real icon and the tool's name; two columns on a phone */
+  @media (max-width: 639px) { .tools { display: grid; grid-template-columns: 1fr; } .tools > .ic-chip { width: 100%; } }
+  /* the one --p-h of the work group, and the tablet heights layout-v4.md section 2 allows */
+  #work .panel { --p-h: 320px; }
+  .kx-eras { --ratio: 56.25%; }
+  #system .rows__value { font-variant-numeric: proportional-nums; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #work .panel { --p-h: 220px; } }
+  @media (max-width: 639px) { #work .panel { --p-h: 120px; } main > #process:not(.is-live) { min-height: 200svh; } #process .mo-pc__visual > img { aspect-ratio: 3 / 2; max-height: 30svh; } .kx-eras { --ratio: 52%; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #work { --h: 1; }
+    #work .panel { --p-h: 200px; }
+    #work > .wrap { display: flex; flex-direction: column; gap: var(--s-7); }
+    #experience .grid--top > .span-6 { grid-column: 1 / -1; }
+    #experience { --h: 2; }
+    .kx-eras { --ratio: 82%; }
+    main > #process:not(.is-live) { min-height: 200svh; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (the subject is AI presentation software; the client designs its slide system)
+     deal: hero centred (--has ui: the slide window is the work), nav nav-centre, close close-type, footer footer-statement,
+     rhythm space, buttons solid, mark: the client's own three-bar mark (from the resume) in place of the dealt wordmark,
+     ground sky (sand, dealt first, clashes with the client's cool indigo palette). Palette: the client's own colours through start.mjs brand (ink #1B1F4B, accent #3B5BDB). Type: schibsted,
+     the first dealt pairing without a serif (zilla and source-serif clash with the client's sans wordmark).
+     effect: the big scene product-assembles-into-its-action in #build (section 2).
+     moments: liquid-type on the statement in #system (section 4); pinned-chapters in #process (section 6).
+     beats: scene (2), liquid-type (4), pinned-chapters (6); calm sections 3, 5, 7 between and before the close.
+     Screens: hero 1 · build 1 (2 live) · design 1 · system 1 · work 2 (g2) · process 2 (the moment) · experience 1 · closing 1. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="5" height="11" rx="1.5" fill="#E5484D"/><rect x="9.5" y="3" width="5" height="17" rx="1.5" fill="#3B5BDB"/><rect x="17" y="12" width="5" height="8" rx="1.5" fill="#F5B82E"/></svg>Karthikeyan S</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#design">Design</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:karthikarvox@gmail.com">Email me</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="kx">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <h1 id="hero-h">Visual designer for AI slide tools</h1>
+        <p class="hero__lead">I design the slide system at Presentations.ai that AI agents build decks from, for more than 40 brands.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:karthikarvox@gmail.com">Email me</a><a class="btn btn--secondary" href="#work">See the work</a></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="A slide being built from the component system: a title, three cards and a chart, with the component tray under it">
+        <div class="ly-piece kx-win" aria-hidden="true" data-ly-steps="900">
+          <div class="kx-win__bar"><span class="kx-win__dots"><i></i><i></i><i></i></span><span>Three cards and a chart</span><span class="sp"></span><span>Presentations.ai</span></div>
+          <svg class="kx-svg" viewBox="0 0 880 420" width="880" height="420" aria-hidden="true">
+            <rect x="32" y="36" width="380" height="16" rx="8" fill="var(--ink)"/>
+            <rect x="32" y="62" width="220" height="9" rx="4.5" fill="var(--line)"/>
+            <g data-step><rect x="32" y="96" width="258" height="112" rx="10" fill="var(--surface)"/><circle cx="58" cy="122" r="7" fill="var(--kx-coral)"/><rect x="52" y="146" width="200" height="8" rx="4" fill="var(--ink)" opacity=".12"/><rect x="52" y="166" width="120" height="8" rx="4" fill="var(--ink)" opacity=".12"/></g>
+            <g data-step><rect x="311" y="96" width="258" height="112" rx="10" fill="var(--surface)"/><circle cx="337" cy="122" r="7" fill="var(--accent)"/><rect x="331" y="146" width="200" height="8" rx="4" fill="var(--ink)" opacity=".12"/><rect x="331" y="166" width="120" height="8" rx="4" fill="var(--ink)" opacity=".12"/></g>
+            <g data-step><rect x="590" y="96" width="258" height="112" rx="10" fill="var(--surface)"/><circle cx="616" cy="122" r="7" fill="var(--kx-amber)"/><rect x="610" y="146" width="200" height="8" rx="4" fill="var(--ink)" opacity=".12"/><rect x="610" y="166" width="120" height="8" rx="4" fill="var(--ink)" opacity=".12"/></g>
+            <g data-step><rect x="32" y="328" width="118" height="52" rx="4" fill="var(--accent)" opacity=".35"/><rect x="168" y="302" width="118" height="78" rx="4" fill="var(--accent)" opacity=".35"/><rect x="304" y="315" width="118" height="65" rx="4" fill="var(--accent)" opacity=".35"/><rect x="440" y="283" width="118" height="97" rx="4" fill="var(--accent)" opacity=".35"/><rect x="576" y="250" width="118" height="130" rx="4" fill="var(--accent)"/><rect x="712" y="296" width="118" height="84" rx="4" fill="var(--kx-coral)"/><rect x="32" y="380" width="816" height="2" fill="var(--line)"/></g>
+          </svg>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sc" id="build" data-big-scene="product-assembles-into-its-action" data-big-scene-opts='{"hold": 1}' style="--h: 1" aria-labelledby="build-h">
+    <div class="sc__stage">
+      <div class="pa__copy">
+        <h2 id="build-h">How one slide gets built in 6 steps</h2>
+        <ol class="pa__steps">
+          <li>Start from the brand's grid and title</li>
+          <li>The layout places three cards</li>
+          <li>A chart takes the data</li>
+          <li>The theme sets colour and type</li>
+          <li>Generate the deck, 12 slides</li>
+          <li>Reviewed and approved for release</li>
+        </ol>
+        <p class="pa__close">Every deck from one component system.</p>
+        <a class="sc__skip" href="#design">Skip</a>
+      </div>
+      <div class="pa__screen kx-screen" data-ui role="img" aria-label="A slide assembling from the component system: the title, three cards, a chart and the theme, then the Generate action">
+        <div class="pa__row"><b>Market overview</b><small>Slide 4 of 12</small></div>
+        <div class="pa__row"><div class="kx-title"><i></i><i></i></div></div>
+        <div class="pa__row" data-at="2"><div class="kx-cards"><div class="kx-card"><b class="is-coral"></b><i></i><i></i></div><div class="kx-card"><b></b><i></i><i></i></div><div class="kx-card"><b class="is-amber"></b><i></i><i></i></div></div></div>
+        <div class="pa__row" data-at="3"><div class="kx-chart"><i style="--h:.4"></i><i style="--h:.6"></i><i style="--h:.5"></i><i style="--h:.75"></i><i class="is-hi" style="--h:1"></i><i class="is-coral" style="--h:.65"></i></div></div>
+        <div class="pa__row" data-at="4"><div class="kx-tray"><span class="is-on">Layout</span><span class="is-on">Cards</span><span class="is-on">Chart</span><span class="is-on">Theme</span></div></div>
+        <div class="pa__row pa__row--action"><button type="button" data-at="5" data-action>Generate 12 slides</button><span class="kx-state" data-at="6"><i></i>Approved for release</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="design" style="--hm: 2" aria-labelledby="design-h">
+    <div class="wrap">
+      <div class="grid grid--top fill" data-peek>
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="design-h">What I design</h2>
+            <p>Every part a deck is made of, built once as a system so the AI can assemble thousands of slides from it.</p>
+          </div>
+          <ul class="rows">
+            <li data-peek-to="layouts" tabindex="0"><span class="rows__name">Layouts</span><p>Grids for every slot count.</p></li>
+            <li data-peek-to="templates" tabindex="0"><span class="rows__name">Templates</span><p>Presets with ranges and defaults.</p></li>
+            <li data-peek-to="cards" tabindex="0"><span class="rows__name">Cards and icons</span><p>Card families that follow each mood.</p></li>
+            <li data-peek-to="tables" tabindex="0"><span class="rows__name">Tables and charts</span><p>Data that survives dark themes.</p></li>
+            <li data-peek-to="themes" tabindex="0"><span class="rows__name">Themes and moods</span><p>Colour and type as tokens.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="layouts" src="assets/img/design-layouts.svg" loading="lazy" alt="A slide with its twelve-column grid showing, three blocks snapped to the columns" width="1256" height="942">
+          <img class="frame__img" data-peek-for="templates" src="assets/img/design-templates.svg" loading="lazy" alt="Three preset slides fanned behind one another, each a different layout" width="1256" height="942" hidden>
+          <img class="frame__img" data-peek-for="cards" src="assets/img/design-cards.svg" loading="lazy" alt="A slide with four cards in a row, the last one in ink" width="1256" height="942" hidden>
+          <img class="frame__img" data-peek-for="tables" src="assets/img/design-charts.svg" loading="lazy" alt="A slide with a bar chart and a donut chart in the brand colours" width="1256" height="942" hidden>
+          <img class="frame__img" data-peek-for="themes" src="assets/img/design-themes.svg" loading="lazy" alt="Four small slides, each in a different palette" width="1256" height="942" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="system" aria-labelledby="system-h">
+    <div class="wrap">
+      <div data-moment="liquid-type" class="section-head" style="max-width: none">
+        <h2 id="system-h" class="mo-lt__type">One design system behind every deck</h2>
+        <p>Colour, type, spacing and radius are tokens, so a change to one lands in every brand mood, corporate theme and template at once.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Templates in production</span><p>Layouts, KPI blocks, timelines, cards and image compositions.</p><span class="rows__value">about 1,400</span></li>
+        <li><span class="rows__name">AI designs reviewed</span><p>Each one checked against the rules before it became a template.</p><span class="rows__value">1,100 and counting</span></li>
+        <li><span class="rows__name">Corporate themes kept consistent</span><p>Refactors run through thousands of config entries in one pass.</p><span class="rows__value">hundreds</span></li>
+        <li><span class="rows__name">Reusable AI skills</span><p>One extracts a brand's design system from its website.</p><span class="rows__value">in daily use</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section g2" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">Systems I design at Presentations.ai</h2>
+          <p>Most of this work ships inside the product rather than as single artboards.</p>
+          <p><a class="link" href="https://www.behance.net/Karthikarvox">See earlier decks on Behance</a></p>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>The presentation component system</h3>
+            <p>Diagrams, charts, layouts, tables, type and themes the AI builds decks from, on one set of tokens.</p>
+            <div class="panel"><img class="frame__img" src="assets/img/work-system.svg" alt="Nine slide layouts from the component system in a three by three grid" width="1256" height="942" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Brand moods for more than 40 companies</h3>
+            <p>Complete themes for Accenture, Google, McKinsey, BCG, KPMG and L.E.K. Consulting, down to the charts.</p>
+            <div class="panel"><img class="frame__img" src="assets/img/work-moods.svg" alt="Four slides in four brand palettes: navy and blue, white and green, deep blue, and white with four colours" width="1256" height="942" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>The design-to-template pipeline</h3>
+          <p>Claude Code agents turn screenshots and mockups into templates in bulk; each draft is reviewed first.</p>
+          <div class="panel"><div class="dg" data-diagram='{"layout": "lanes", "ground": "none", "alt": "A screenshot or mockup goes to the Claude Code agent, which drafts the layout, writes the default content and registers the template in the menu.", "input": {"label": "Reference", "icon": "ui:image", "sub": "screenshot or mockup"}, "core": {"label": "Claude Code", "icon": "claude-code"}, "lanes": [{"label": "Layout drafted", "icon": "ui:layout-grid", "done": true, "sub": "grid and slots"}, {"label": "Content written", "icon": "ui:text", "done": true, "sub": "ranges and defaults"}, {"label": "Template registered", "icon": "ui:list-tree", "done": true, "sub": "menu entry"}]}'></div></div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Design delivery for a financial services firm</h3>
+          <p>Custom charts, diagrams and templates for one global client, with QA checks and release coordination.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/work-finserv.svg" alt="A dark slide with a line chart and a data table" width="1256" height="942" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="process-h">The AI workflow in 4 steps</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Generate designs from references</h3>
+            <p>Claude Code agents draft slide designs from screenshots, mockups and reference decks, in bulk rather than one at a time.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/process-generate.svg" alt="A grid of nine draft slides, the later ones still faint" width="1256" height="942" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Review every design</h3>
+            <p>I check each draft against the design rules and the brand before it goes further.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/process-review.svg" alt="One draft slide over its grid, with two checks passed and one failed beside it" width="1256" height="942" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Implement the approved designs</h3>
+            <p>Approved drafts become templates: layouts, menus, default content and the JSON the engine reads.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/process-implement.svg" alt="A chart slide beside its configuration panel, joined by a line" width="1256" height="942" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Validate the designs before release</h3>
+            <p>Tools render each template live and self-test it, so what ships is what was approved.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/process-validate.svg" alt="A rendered template in a browser frame with four checks passed" width="1256" height="942" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" style="--hm: 2" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="experience-h">Roles since 2016</h2></div>
+      <div class="grid grid--top">
+        <div class="span-6 stack-6">
+          <ul class="rows">
+            <li><span class="rows__name">Senior Visual Designer</span><p>Presentations.ai, Bengaluru. The component system, the brand moods and the AI pipeline.</p><span class="rows__value">2025 to now</span></li>
+            <li><span class="rows__name">Visual and Presentation Designer</span><p>Infographfx Technologies. 25 presentation moods and the front end of a pitch-deck tool.</p><span class="rows__value">2018 to 2024</span></li>
+            <li><span class="rows__name">Junior Graphic and UI Designer</span><p>CAP Digisoft Solutions. Brand guidelines, logos, print, websites and campaigns.</p><span class="rows__value">2016 to 2018</span></li>
+          </ul>
+          <h3 class="t-card">Education, 2011 to 2016</h3>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">MCA</span><p>Dr. Mahalingam College of Engineering and Technology, Pollachi</p><span class="rows__value">2014 to 2016</span></li>
+            <li><span class="rows__name">B.Sc. IT</span><p>VLB Janakiammal College of Arts and Science, Coimbatore</p><span class="rows__value">2011 to 2014</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 stack-6">
+          <div class="frame frame--photo kx-eras"><img class="frame__img" src="assets/img/experience-eras.svg" alt="Three eras of work on one line: print and brand work, presentation moods, and the AI slide system" width="1256" height="942" loading="lazy"></div>
+          <div class="ic-chip-row tools">
+            <span class="ic-chip"><img class="ic ic-24 ic-tall" src="assets/icons/figma.svg" alt="" width="16" height="24">Figma</span>
+            <span class="ic-chip"><img class="ic ic-24 ic-land" src="assets/icons/claude-code.svg" alt="" width="38" height="24">Claude Code</span>
+            <span class="ic-chip"><img class="ic ic-24" src="assets/icons/photoshop.svg" alt="" width="24" height="24">Photoshop</span>
+            <span class="ic-chip"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2a2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>HTML, CSS and JSON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Open to senior design roles</h2>
+        <p>Design systems, data visualization and AI design tooling, in Bengaluru or remote.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="mailto:karthikarvox@gmail.com">Email me</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="5" height="11" rx="1.5" fill="#E5484D"/><rect x="9.5" y="3" width="5" height="17" rx="1.5" fill="#3B5BDB"/><rect x="17" y="12" width="5" height="8" rx="1.5" fill="#F5B82E"/></svg>Karthikeyan S</a>
+          <p class="footer__lede">Senior visual designer.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Design</h3><ul><li><a href="#design">What I design</a></li><li><a href="#system">One design system</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Systems</a></li><li><a href="https://www.behance.net/Karthikarvox">Behance</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#build">How a slide gets built</a></li><li><a href="#process">The AI workflow</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Experience</h3><ul><li><a href="#experience">Roles and tools</a></li><li><a href="assets/Karthikeyan-S-Resume.pdf">Resume as PDF</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Karthikeyan S. Product names and logos are trademarks of their owners.</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/karthikarvox" aria-label="LinkedIn"><svg class="ic ic-svg ic-24" aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4-19.756 0-22.779 15.434-22.779 31.369v60.434h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009-.002-12.157 9.851-22.014 22.008-22.016 12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453"/></svg></a>
+          <a href="https://www.behance.net/Karthikarvox" aria-label="Behance"><svg class="ic ic-svg ic-24 ic-land" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-0.481 3.603 25 16.793" fill="currentColor"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/scenes/scenes.js"></script>
+</body>
+</html>
