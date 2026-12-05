@@ -13,6 +13,7 @@
   --amber: #ffc24b;
   --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --text: "Figtree", system-ui, sans-serif;
+  --tech: "Chakra Petch", "Bricolage Grotesque", system-ui, sans-serif; /* the squared face for the name and the neon headings */
   --gut: clamp(20px, 4vw, 56px);
   --max: 1280px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -97,8 +98,8 @@ a { color: inherit; }
 
 /* ---------- 01 title slide ---------- */
 .hero {
-  min-height: 100svh; padding-block: 104px 120px; display: grid; overflow: clip; isolation: isolate;
-  grid-template-columns: var(--gut) 1fr minmax(0, 1.15fr) 1fr var(--gut); grid-template-rows: auto 1fr auto;
+  min-height: 100svh; padding-block: 96px 104px; display: grid; overflow: clip; isolation: isolate;
+  grid-template-columns: var(--gut) 1fr minmax(0, 1.4fr) 1fr var(--gut); grid-template-rows: 1fr auto;
 }
 .beam {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -106,43 +107,51 @@ a { color: inherit; }
               radial-gradient(40% 30% at 50% 0%, rgba(255, 194, 75, .12), transparent 70%);
 }
 .hero__name {
-  grid-column: 1 / -1; grid-row: 1; align-self: start; z-index: 0; text-align: center; user-select: none; margin-top: clamp(8px, 2vw, 32px);
-  font: 800 clamp(64px, 14.6vw, 250px)/.82 var(--display); letter-spacing: -.045em; font-variation-settings: "wdth" 84, "opsz" 96;
-  /* the name is on the wall: only the projector's light shows it, a pool of light that site.js moves with the pointer */
-  --lx: 50%; --ly: 62%;
-  background: radial-gradient(circle clamp(340px, 46vw, 820px) at var(--lx) var(--ly), #fff 0, #fff 30%, #dfe8ff 48%, rgba(170, 190, 255, .5) 72%, rgba(242, 243, 248, .14) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 28px rgba(107, 150, 255, .28));
+  grid-column: 1 / -1; grid-row: 1; align-self: center; z-index: 1; --fs: clamp(48px, 16vw, 300px); text-align: center; user-select: none; margin-top: clamp(8px, 2vw, 32px);
+  font: 400 var(--fs)/.86 "Major Mono Display", var(--tech); letter-spacing: -.04em; text-transform: uppercase; /* my nickname, in a face built from triangles and circles */
 }
-/* the cone of light from the mascot to the slide; site.js sets its shape (--cone) and where it starts (--ax, --ay) */
-.hero__cone {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease) .5s;
-  clip-path: var(--cone, none);
-  background: radial-gradient(circle var(--ar, 900px) at var(--ax, 10%) var(--ay, 80%), rgba(255, 255, 255, .85) 0, rgba(25, 230, 255, .5) 3%, rgba(90, 150, 255, .24) 30%, rgba(122, 92, 255, .1) 70%, rgba(122, 92, 255, .03) 100%);
-  animation: cone-flicker 6s steps(1) infinite;
+/* the name is built from loose shapes that fly in and snap together. Each letter is lit by the projector's pool of light,
+   which site.js moves with the pointer (--lxp, --lyp, measured from the name's own corner; --ox is the letter's offset). */
+.hero__name { --lxp: 50vw; --lyp: 9vw; }
+.hero__letters { display: inline-block; position: relative; }
+.hero__letters i {
+  display: inline-block; font-style: normal;
+  background: radial-gradient(circle clamp(340px, 46vw, 820px) at calc(var(--lxp) - var(--ox, 0px)) calc(var(--lyp) - var(--oy, 0px)), #fff 0, #fff 30%, #dfe8ff 48%, rgba(170, 190, 255, .55) 72%, rgba(200, 212, 255, .3) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero.has-cone .hero__cone { opacity: 1; }
-@keyframes cone-flicker { 0%, 100% { filter: none; } 38% { filter: brightness(.72); } 39.5% { filter: none; } 41% { filter: brightness(.85); } 42% { filter: none; } }
-.screen { position: relative; grid-column: 3; grid-row: 1 / 3; align-self: start; z-index: 1; margin: clamp(96px, 10.4vw, 170px) 0 0; perspective: 1400px; }
-/* the shadow the floating slide throws on the wall, away from the light */
-.screen::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; z-index: -1; border-radius: 12px; background: rgba(3, 4, 10, .78); filter: blur(26px); transform: translate(var(--sx, 30px), var(--sy, -38px)) scale(1.04); }
-.screen__frame {
-  position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--card);
-  box-shadow: 0 0 0 1px rgba(25, 230, 255, .55), 0 0 44px -6px rgba(25, 230, 255, .6), 0 40px 120px -20px rgba(107, 132, 255, .55);
-  transform: rotateX(calc(7deg + var(--tx, 0deg))) rotateY(calc(-9deg + var(--ty, 0deg))); transform-origin: 50% 60%; transition: transform 1.2s var(--ease);
-  animation: screen-float 7s ease-in-out infinite alternate;
-}
-.screen__frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .1) 0 1px, transparent 1px 4px), linear-gradient(105deg, rgba(25, 230, 255, .16), transparent 30%); }
-@keyframes screen-float { from { translate: 0 -5px; } to { translate: 0 6px; } }
-.screen:hover .screen__frame { transform: rotateX(2deg) rotateY(0); }
-.screen__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 3.4s linear; }
-.screen__img.is-on { opacity: 1; transform: none; }
-.screen__bar { display: flex; align-items: center; gap: 14px; margin-top: 16px; color: var(--muted); font-size: 14px; }
-.screen__dots { display: inline-flex; gap: 5px; } .screen__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
-.screen__dots i:nth-child(1) { background: var(--coral); } .screen__dots i:nth-child(2) { background: var(--blue); } .screen__dots i:nth-child(3) { background: var(--amber); }
-.screen__count b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.screen__pause { margin-left: auto; background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 6px 14px; font: 500 13px/1 var(--text); cursor: pointer; }
-.screen__pause:hover { color: var(--ink); border-color: var(--soft); }
-.hero__left { grid-column: 2; grid-row: 3; align-self: end; z-index: 2; }
+.js .hero:not(.is-assembled) .hero__letters i { opacity: 0; }
+.hero.is-assembled .hero__letters i { animation: letter-in .95s cubic-bezier(.2, .9, .25, 1.12) backwards; animation-delay: calc(var(--k) * 120ms + .45s); }
+@keyframes letter-in { from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(.35); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* construction lines: the cap line and base line draw across first, then fade once the letters have landed */
+.hero__letters::before, .hero__letters::after { content: ""; position: absolute; left: -6%; right: -6%; height: 1px; background: linear-gradient(90deg, transparent, #19e6ff 12% 88%, transparent); opacity: 0; transform-origin: 0 50%; }
+.hero__letters::before { top: 14%; } .hero__letters::after { bottom: 11%; }
+.hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: guide 2.2s var(--ease) both; }
+@keyframes guide { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: .8; transform: none; } 75% { opacity: .8; } 100% { opacity: 0; } }
+/* the O is the projector's lens: the last piece to arrive, the brightest thing on the wall, and it beats with the soundtrack */
+.hero__letters .hero__lens { position: relative; background-image: radial-gradient(circle at 50% 50%, #fff 0, #e9fdff 55%, #9eefff); filter: drop-shadow(0 0 0 rgba(25, 230, 255, 0)); transition: filter 1s var(--ease); }
+.hero.is-assembled .hero__letters .hero__lens { animation: lens-in .7s cubic-bezier(.2, .9, .25, 1.3) backwards; animation-delay: 1.15s; }
+@keyframes lens-in { from { opacity: 0; transform: scale(2.6); } to { opacity: 1; transform: none; } }
+.hero.is-lit .hero__letters .hero__lens { filter: drop-shadow(0 0 14px rgba(25, 230, 255, .95)) drop-shadow(0 0 54px rgba(25, 230, 255, .6)); }
+.hero__lens::after { content: ""; position: absolute; left: 50%; top: 50%; width: .2em; height: .34em; margin: -.17em 0 0 -.1em; border-radius: 50%; opacity: 0; transition: opacity .8s var(--ease);
+  background: radial-gradient(closest-side, #fff 0, #c9fbff 30%, rgba(25, 230, 255, .55) 60%, rgba(25, 230, 255, 0) 100%); filter: blur(2px); }
+.hero.is-lit .hero__lens::after { opacity: 1; }
+.hero.is-lit .hero__lens { animation: lens-idle 3.2s ease-in-out infinite alternate; }
+@keyframes lens-idle { from { scale: 1; } to { scale: 1.035; } }
+/* the ray from the mascot up into the lens */
+.hero__letters { white-space: nowrap; }
+/* the mascot stands between KAR and VOX, the size of a letter, and pops in last */
+.hero__letters .mascot { display: inline-block; width: calc(var(--fs) * 1.04); margin: calc(var(--fs) * -.2) calc(var(--fs) * -.1) 0 calc(var(--fs) * -.13); vertical-align: calc(var(--fs) * -.012); }
+/* here the mascot is my own face, in place of the little screen: nine drawn head turns that follow the pointer */
+.mascot--face .mascot__dir { background-image: url("../assets/mascot/face-directions.webp"); filter: drop-shadow(0 0 calc(var(--fs) * .04) rgba(25, 230, 255, .3)); }
+.mascot--face .mascot__react { display: none; }
+/* a projector pad glows under the face, like the speaker hologram further down */
+.mascot--face { isolation: isolate; }
+.mascot--face::after { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; bottom: -5%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(25, 230, 255, .75), rgba(122, 92, 255, .3) 60%, transparent); animation: face-pad 2.4s ease-in-out infinite alternate; }
+@keyframes face-pad { from { opacity: .45; scale: .86 1; } to { opacity: 1; scale: 1 1; } }
+.mascot--face.is-reacting .mascot__dir { opacity: 1; }
+.js .hero:not(.is-assembled) .hero__letters .mascot { opacity: 0; }
+.hero.is-assembled .hero__letters .mascot { animation: lens-in .7s cubic-bezier(.2, .9, .25, 1.3) backwards; animation-delay: 1.45s; }
+.hero__left { grid-column: 2; grid-row: 2; align-self: end; z-index: 2; }
 .hero__say { font: 600 clamp(26px, 2.6vw, 40px)/1.05 var(--display); letter-spacing: -.025em; }
 /* the mascot: two 3x3 sprite sheets, nine head turns and nine reactions, swapped by background-position */
 .mascot { position: relative; display: block; width: clamp(92px, 7.6vw, 124px); aspect-ratio: 1; margin: 0 0 4px -12px; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -153,7 +162,7 @@ a { color: inherit; }
 .mascot__react { background-image: url("../assets/mascot/tv-reactions.webp"); background-position: 0 0; opacity: 0; }
 .mascot.is-reacting .mascot__dir { opacity: 0; }
 .mascot.is-reacting .mascot__react { opacity: 1; }
-.hero__right { grid-column: 4; grid-row: 3; align-self: end; z-index: 2; display: grid; gap: 22px; color: var(--soft); max-width: 34ch; justify-self: end; }
+.hero__right { grid-column: 4; grid-row: 2; align-self: end; z-index: 2; display: grid; gap: 22px; color: var(--soft); max-width: 34ch; justify-self: end; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 
 /* ---------- 02 about ---------- */
@@ -294,7 +303,7 @@ a { color: inherit; }
 .holo__talk span { display: block; margin-bottom: 7px; font: 600 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--mg); text-shadow: 0 0 8px rgba(255, 43, 214, .7); }
 .holo__plate { --z: 12; --bd: -4s; --cut: 14px; left: 7cqw; right: 7cqw; top: 81cqw; padding: 15px 18px 16px; }
 /* the name splits into cyan and magenta at the same moment as the portrait */
-.holo__name { position: relative; font: 800 clamp(23px, 7.4cqw, 31px)/1 var(--display); letter-spacing: -.03em; color: #fff; text-shadow: 0 0 20px rgba(25, 230, 255, .45); }
+.holo__name { position: relative; font: 700 clamp(22px, 7cqw, 30px)/1 var(--tech); letter-spacing: -.01em; text-transform: uppercase; color: #fff; text-shadow: 0 0 20px rgba(25, 230, 255, .45); }
 .holo__name::before, .holo__name::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; }
 .holo__name::before { color: var(--cy); animation: holo-split-c 7s steps(1) infinite; }
 .holo__name::after { color: var(--mg); animation: holo-split-m 7s steps(1) infinite; }
@@ -467,7 +476,7 @@ a { color: inherit; }
     linear-gradient(135deg, rgba(25, 230, 255, .8), rgba(122, 92, 255, .5) 55%, rgba(255, 43, 214, .8)) border-box;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.timeline time { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 clamp(28px, 3vw, 44px)/1 var(--display); letter-spacing: -.03em; color: var(--cy); text-shadow: 0 0 18px rgba(25, 230, 255, .55); }
+.timeline time { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 clamp(28px, 3vw, 44px)/1 var(--tech); letter-spacing: -.01em; color: var(--cy); text-shadow: 0 0 18px rgba(25, 230, 255, .55); }
 .timeline time::after { content: "//0" counter(stop); font: 600 10px/1 var(--mono); letter-spacing: .16em; color: #7f93a8; text-shadow: none; }
 .timeline b { font-weight: 600; margin-top: 6px; color: #fff; }
 .timeline span { color: #a9b5cc; font-size: 15px; }
@@ -495,7 +504,7 @@ a { color: inherit; }
 .thanks__sig { margin-left: 8px; padding: 6px 10px 6px 22px; position: relative; border: 1px solid rgba(25, 230, 255, .45); font: 600 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--cy); align-self: center; }
 .thanks__sig i { position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--mg); box-shadow: 0 0 8px var(--mg); animation: holo-blink 1.4s steps(1) infinite; }
 .thanks__big {
-  position: relative; font: 800 clamp(72px, 16vw, 260px)/.88 var(--display) !important; letter-spacing: -.04em !important; font-variation-settings: "wdth" 86 !important; max-width: none !important;
+  position: relative; font: 700 clamp(60px, 14.5vw, 240px)/.92 var(--tech) !important; letter-spacing: -.03em !important; text-transform: uppercase; max-width: none !important;
   color: #fff; text-shadow: 0 0 .03em rgba(25, 230, 255, .8), 0 0 .18em rgba(25, 230, 255, .28), .012em .012em 0 rgba(255, 43, 214, .75); animation: thanks-flicker 7s steps(1) infinite;
 }
 .thanks__big::before, .thanks__big::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: 0; text-shadow: none; mix-blend-mode: screen; }
@@ -646,11 +655,10 @@ html.is-viewing { overflow: hidden; }
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
   .top { grid-template-columns: 1fr auto; } .top__nav { display: none; }
-  .hero { grid-template-columns: var(--gut) 1fr var(--gut); grid-template-rows: auto auto auto auto; padding-top: 96px; row-gap: 28px; }
-  .hero__name { grid-row: 1; transform: none; font-size: clamp(56px, 17vw, 160px); }
-  .screen { grid-column: 2; grid-row: 2; margin-top: 0; }
-  .hero__left { grid-column: 2; grid-row: 3; }
-  .hero__right { grid-column: 2; grid-row: 4; justify-self: start; }
+  .hero { grid-template-columns: var(--gut) 1fr var(--gut); grid-template-rows: 1fr auto auto; padding-top: 96px; row-gap: 28px; }
+  .hero__name { grid-row: 1; --fs: 18vw; }
+  .hero__left { grid-column: 2; grid-row: 2; }
+  .hero__right { grid-column: 2; grid-row: 3; justify-self: start; }
   .about__grid, .system__grid { grid-template-columns: 1fr; }
   .holo-wrap { width: min(420px, 84vw); margin-top: 12px; }
   .deck-list { grid-template-columns: 1fr; }
@@ -696,7 +704,7 @@ html.is-viewing { overflow: hidden; }
   .viewer__fig.from-next, .viewer__fig.from-prev, .viewer__fig.from-open, .gallery.is-built .expo__item { animation: none; }
   .holo__pad::before, .holo__pad::after, .holo__beam i, .holo__beam i::before, .holo__ring i, .holo__shot, .holo__shot img, .holo__shot::after, .holo__split, .holo__scan, .holo__chip, .holo__tag i, .holo__term u, .holo__name::before, .holo__name::after { animation: none; }
   .holo__scan, .timeline::after { display: none; }
-  .hero__cone, .screen__frame, .presenter__sound[aria-pressed="true"] i { animation: none; }
+  .hero.is-assembled .hero__letters .mascot, .mascot--face::after, .presenter__sound[aria-pressed="true"] i, .hero.is-assembled .hero__letters i, .hero.is-assembled .hero__letters .hero__lens, .hero.is-lit .hero__lens, .hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: none; }
   .timeline li.is-now::before, .timeline li.is-now time::after, .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
   .js .gallery:not(.is-built) .expo__item { opacity: 1; }
 }

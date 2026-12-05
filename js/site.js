@@ -92,54 +92,76 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---- the soundtrack: a slow synth loop made in the browser (Web Audio, no audio file). Off until the button is pressed. ---- */
+  /* ---- the soundtrack: a mild techno loop made in the browser: soft kick, round bass, a warm pad and echoing plucks (Web Audio, no audio file). Browsers allow sound only
+     after a click, tap or key, so it starts at the visitor's first one, unless they switched it off on an earlier visit. ---- */
   const soundBtn = $('#sound');
   if (soundBtn && (window.AudioContext || window.webkitAudioContext)) {
-    let ac = null, out = null, echo = null, drone = [], tick = 0, next = 0, n = 0, playing = false;
-    const ROOTS = [55, 43.65, 65.41, 49]; // A, F, C, G: two bars each
-    const SCALE = [1, 1.2, 1.335, 1.5, 1.8, 2, 2.4, 3]; // minor pentatonic above the root
-    const LEAD = [0, -1, 3, -1, 5, -1, 3, 4, -1, 2, -1, 5, 6, -1, 4, -1, 0, -1, 3, -1, 5, 7, -1, 4, -1, 2, 3, -1, 6, -1, 5, -1];
-    const voice = (type, freq, t, len, vol, cutoff, to) => {
+    let ac = null, out = null, echo = null, grit = null, pad = null, padOsc = [], noise = null, tick = 0, next = 0, n = 0, playing = false;
+    const STEP = 60 / 94 / 4; // sixteenth notes at 94 beats a minute
+    const ROOTS = [36.71, 36.71, 29.14, 32.7]; // D, D, B flat, C: two bars each
+    const semi = s => Math.pow(2, s / 12);
+    const BASS = [0, 0, 12, 0, 0, 12, 0, 7, 0, 0, 12, 0, 3, 0, 12, 10]; // the running bass line, in semitones above the root
+    const ARP = [12, 19, 15, 24, 19, 15, 22, 19]; // high plucks
+    const LEAD = [[0, 0, 6], [6, 3, 2], [8, 7, 6], [16, 5, 4], [20, 3, 2], [22, 2, 8], [32, 0, 4], [36, 7, 4], [40, 10, 6], [48, 8, 4], [52, 7, 10]]; // [step in a 4-bar phrase, semitone, length in steps]
+    const voice = (type, freq, t, len, vol, cutoff, to, q) => {
       const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-      o.type = type; o.frequency.setValueAtTime(freq, t); f.type = 'lowpass'; f.frequency.setValueAtTime(cutoff, t); f.frequency.exponentialRampToValueAtTime(Math.max(120, cutoff * .3), t + len);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      f.type = 'lowpass'; f.Q.value = q || 1; f.frequency.setValueAtTime(cutoff, t); f.frequency.exponentialRampToValueAtTime(Math.max(90, cutoff * .25), t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
       o.connect(f); f.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05);
       return o;
     };
-    let noise = null;
-    const hat = (t, vol) => {
+    const hiss = (t, len, vol, type, freq, to) => {
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      s.buffer = noise; f.type = 'highpass'; f.frequency.value = 7500;
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + .05);
-      s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + .06);
+      s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = type === 'bandpass' ? 1.2 : .7;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      s.connect(f); f.connect(g); g.connect(to || out); s.start(t); s.stop(t + len + .02);
     };
-    const STEP = 60 / 92 / 4; // sixteenth notes at 92 beats a minute
     const schedule = () => {
       while (next < ac.currentTime + .25) {
-        const bar = Math.floor(n / 16), s = n % 16, root = ROOTS[Math.floor(bar / 2) % ROOTS.length];
-        if (s === 0) drone.forEach((o, k) => o.frequency.setTargetAtTime(root * (k === 2 ? 2 : 1) * (k === 1 ? 1.006 : 1), next, .4));
-        if (s % 8 === 0) { const k = voice('sine', 110, next, .32, .5, 600, out); k.frequency.exponentialRampToValueAtTime(42, next + .14); }
-        if (s % 4 === 2) hat(next, .05); else if (s % 2 === 1 && bar % 2) hat(next, .018);
-        if (s % 4 === 0 || s === 6 || s === 11) voice('sawtooth', root * 2, next, .22, .1, 900, out);
-        const note = LEAD[n % LEAD.length];
-        if (note >= 0 && bar >= 2) voice(bar % 8 < 4 ? 'triangle' : 'square', root * 4 * SCALE[note], next, .28, bar % 8 < 4 ? .11 : .045, 2600, echo);
+        const bar = Math.floor(n / 16), s = n % 16, root = ROOTS[Math.floor(bar / 2) % ROOTS.length], part = Math.floor(bar / 4) % 4;
+        if (s === 0) padOsc.forEach((o, k) => o.frequency.setTargetAtTime(root * 4 * [1, 1.007, 1.498, 2.004][k], next, .25));
+        // kick on every beat, and the pad ducks under it (the pumping of the genre)
+        if (s % 4 === 0) {
+          if (kx.onKick) setTimeout(kx.onKick, Math.max(0, (next - ac.currentTime) * 1000));
+          const k = voice('sine', 105, next, .26, .5, 500, out); k.frequency.exponentialRampToValueAtTime(44, next + .12);
+          pad.gain.cancelScheduledValues(next); pad.gain.setValueAtTime(.04, next); pad.gain.linearRampToValueAtTime(.075, next + STEP * 3.4);
+        }
+        // a soft clap on beats two and four, and a light hat between the beats
+        if (s === 4 || s === 12) hiss(next, .11, .07, 'bandpass', 1500, echo);
+        if (s % 4 === 2) hiss(next, .05, .035, 'highpass', 8500);
+        // the bass: a round note on every other sixteenth, its filter opening and closing gently over eight bars
+        const open = 240 + 420 * (.5 - .5 * Math.cos((n / 128) * Math.PI * 2));
+        if (s % 2 === 0) voice('triangle', root * 2 * semi(BASS[s]), next, STEP * 1.8, .3, open * 2, grit, 2);
+        if (part !== 0 && s % 2 === 0) voice('triangle', root * 8 * semi(ARP[(n / 2) % ARP.length]), next, .2, .07, 2400, echo, 1);
+        if (part >= 2) {
+          const p = n % 64;
+          LEAD.forEach(([at, st, len]) => { if (at === p) { const o = voice('sine', root * 8 * semi(st), next, STEP * len, .075, 2000, echo, 1); o.frequency.setValueAtTime(root * 8 * semi(st - 2), next); o.frequency.exponentialRampToValueAtTime(root * 8 * semi(st), next + .07); } });
+        }
+        // a rising sweep into each new four-bar part
+        if (s === 0 && bar % 4 === 3) { const sw = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); sw.buffer = noise; sw.loop = true; f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(400, next); f.frequency.exponentialRampToValueAtTime(7000, next + STEP * 16); g.gain.setValueAtTime(0.0001, next); g.gain.exponentialRampToValueAtTime(.03, next + STEP * 15); g.gain.linearRampToValueAtTime(0, next + STEP * 16); sw.connect(f); f.connect(g); g.connect(out); sw.start(next); sw.stop(next + STEP * 16.1); }
         next += STEP; n++;
       }
     };
     const build = () => {
       ac = new (window.AudioContext || window.webkitAudioContext)();
       const comp = ac.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.ratio.value = 5;
       out = ac.createGain(); out.gain.value = 0; out.connect(comp); comp.connect(ac.destination);
       const delay = ac.createDelay(1), back = ac.createGain(), wet = ac.createGain();
-      delay.delayTime.value = STEP * 3; back.gain.value = .42; wet.gain.value = .5;
+      delay.delayTime.value = STEP * 3; back.gain.value = .46; wet.gain.value = .55;
       echo = ac.createGain(); echo.connect(out); echo.connect(delay); delay.connect(back); back.connect(delay); delay.connect(wet); wet.connect(out);
-      // the pad underneath: two detuned saws and an octave, behind a filter that slowly opens and closes
-      const padF = ac.createBiquadFilter(), padG = ac.createGain(), lfo = ac.createOscillator(), lfoG = ac.createGain();
-      padF.type = 'lowpass'; padF.frequency.value = 420; padF.Q.value = 4; padG.gain.value = .11;
-      lfo.frequency.value = .07; lfoG.gain.value = 260; lfo.connect(lfoG); lfoG.connect(padF.frequency); lfo.start();
-      drone = ['sawtooth', 'sawtooth', 'sine'].map((type, k) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = 55 * (k === 2 ? 2 : 1); o.connect(padF); o.start(); return o; });
-      padF.connect(padG); padG.connect(out);
-      noise = ac.createBuffer(1, ac.sampleRate * .1, ac.sampleRate);
+      // a touch of warmth on the bass: a very gentle clipper
+      grit = ac.createWaveShaper();
+      const curve = new Float32Array(1024); for (let k = 0; k < 1024; k++) { const x = (k / 512) - 1; curve[k] = Math.tanh(x * 1.2); }
+      grit.curve = curve; grit.oversample = '2x';
+      const gritG = ac.createGain(); gritG.gain.value = .5; grit.connect(gritG); gritG.connect(out);
+      // the pad: four detuned saws, a fifth among them, pumping under the kick
+      const padF = ac.createBiquadFilter(); padF.type = 'lowpass'; padF.frequency.value = 800; padF.Q.value = .7;
+      pad = ac.createGain(); pad.gain.value = .07;
+      padOsc = [0, 1, 2, 3].map(() => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 146.8; o.connect(padF); o.start(); return o; });
+      padF.connect(pad); pad.connect(out);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
       const d = noise.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
     };
     const play = on => {
@@ -147,49 +169,39 @@
       if (!ac) return;
       playing = on;
       soundBtn.setAttribute('aria-pressed', String(on));
-      soundBtn.title = on ? 'Soundtrack on' : 'Soundtrack';
+      soundBtn.title = on ? 'Soundtrack on' : 'Soundtrack off';
       clearInterval(tick);
       out.gain.cancelScheduledValues(ac.currentTime);
       if (on) {
         ac.resume(); next = ac.currentTime + .08;
-        out.gain.setTargetAtTime(.42, ac.currentTime, .6);
+        out.gain.setTargetAtTime(.3, ac.currentTime, 1.2);
         tick = setInterval(schedule, 60);
       } else {
         out.gain.setTargetAtTime(0, ac.currentTime, .12);
         setTimeout(() => { if (!playing) ac.suspend(); }, 700);
       }
     };
-    soundBtn.addEventListener('click', () => play(!playing));
+    const remember = v => { try { localStorage.setItem('kx-sound', v); } catch (e) {} };
+    let wanted = true;
+    try { wanted = localStorage.getItem('kx-sound') !== 'off'; } catch (e) {}
+    soundBtn.addEventListener('click', () => { play(!playing); remember(playing ? 'on' : 'off'); });
+    // on by default: the first click, tap or key anywhere starts it (a press on the switch itself is left to the switch)
+    if (wanted) {
+      // browsers that already trust the site let it start with the page; the others wait for the first press
+      try { build(); const go = () => { if (ac.state === 'running' && !playing && !document.hidden) play(true); }; go(); setTimeout(go, 400); } catch (e) {}
+      const kinds = ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart', 'touchend'];
+      const first = e => {
+        if (e.type === 'keydown' && (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab')) return;
+        kinds.forEach(k => removeEventListener(k, first, true));
+        if (!playing && !(e.target.closest && e.target.closest('#sound'))) play(true);
+      };
+      kinds.forEach(k => addEventListener(k, first, true));
+    }
     // quiet when the tab is in the background, and while a video on the page is playing
     let wasOn = false;
     document.addEventListener('visibilitychange', () => { if (document.hidden) { wasOn = playing; play(false); } else if (wasOn) play(true); });
     kx.sound = { pause: () => play(false) };
   } else if (soundBtn) soundBtn.hidden = true;
-
-  /* ---- the projector: real slides from my decks, one after another ---- */
-  const imgs = $$('.screen__img'), count = $('#screen-n'), pause = $('#screen-pause');
-  let k = 0, timer = null, paused = reduce;
-  const load = img => { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
-  const show = i => {
-    imgs[k].classList.remove('is-on');
-    k = (i + imgs.length) % imgs.length;
-    load(imgs[(k + 1) % imgs.length]);
-    imgs[k].classList.add('is-on');
-    count.textContent = k + 1;
-  };
-  const play = () => { stop(); if (!paused) timer = setInterval(() => show(k + 1), 3200); };
-  const stop = () => { clearInterval(timer); timer = null; };
-  if (imgs.length) {
-    load(imgs[1]);
-    pause.textContent = paused ? 'Play' : 'Pause';
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.addEventListener('click', () => {
-      paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', String(paused));
-      paused ? stop() : play();
-    });
-    document.addEventListener('visibilitychange', () => document.hidden ? stop() : play());
-    play();
-  }
 
   /* ---- videos: YouTube loads only when you press play ---- */
   $$('.video').forEach(btn => {
@@ -236,46 +248,62 @@
     }), { threshold: .4 }).observe(slide);
   }
 
-  /* ---- the projector: a cone of light from the mascot to the slide, and a pool of light on the name that follows the mouse ---- */
-  const hero = $('#title'), cone = $('.hero__cone'), bot = $('#mascot'), screenBox = $('.screen'), frameBox = $('.screen__frame'), wallName = $('.hero__name');
-  if (hero && cone && bot && frameBox && wallName) {
-    // the outline around the mascot's lens and the slide's four corners
-    const hull = pts => {
-      pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-      const half = list => { const out = []; for (const p of list) { while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop(); out.push(p); } out.pop(); return out; };
-      return half(pts).concat(half(pts.slice().reverse()));
-    };
+  /* ---- the name: it assembles from loose shapes with the mascot standing between the letters; then its O switches on and
+     beats with the soundtrack, and the mascot nods along. The mouse steers the pool of light on the letters. ---- */
+  const hero = $('#title'), bot = $('#mascot'), wallName = $('.hero__name'), lens = $('.hero__lens');
+  if (hero && wallName && lens) {
+    const letters = $$('.hero__letters i');
+    let lensAt = [.5, .5];
     const draw = () => {
-      const h = hero.getBoundingClientRect(), m = bot.getBoundingClientRect(), s = screenBox.getBoundingClientRect();
-      const top = s.top - h.top, left = s.left - h.left, fh = s.width * 9 / 16;
-      const ax = m.left - h.left + m.width * .5, ay = m.top - h.top + m.height * .42, lens = m.width * .12;
-      const corners = [[left, top], [left + s.width, top], [left + s.width, top + fh], [left, top + fh]];
-      const shape = hull([[ax - lens, ay - lens], [ax + lens, ay + lens], [ax - lens, ay + lens], [ax + lens, ay - lens], ...corners]);
-      hero.style.setProperty('--cone', `polygon(${shape.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`);
-      hero.style.setProperty('--ax', ax.toFixed(1) + 'px'); hero.style.setProperty('--ay', ay.toFixed(1) + 'px');
-      hero.style.setProperty('--ar', Math.max(...corners.map(p => Math.hypot(p[0] - ax, p[1] - ay))).toFixed(0) + 'px');
-      hero.classList.add('has-cone');
+      // layout boxes, so letters still flying in are measured where they will land
+      const box = wallName.querySelector('.hero__letters');
+      // offsets are measured from the hero, which is the positioned ancestor of the name and of its row of letters
+      letters.forEach(l => { l.style.setProperty('--ox', (box.offsetLeft - wallName.offsetLeft + l.offsetLeft) + 'px'); l.style.setProperty('--oy', (box.offsetTop - wallName.offsetTop + l.offsetTop) + 'px'); });
+      const lx = box.offsetLeft + lens.offsetLeft + lens.offsetWidth / 2, ly = box.offsetTop + lens.offsetTop + lens.offsetHeight * .5, lr = lens.offsetWidth * .12;
+      lensAt = [(lx - wallName.offsetLeft) / wallName.offsetWidth, (ly - wallName.offsetTop) / wallName.offsetHeight];
+      if (!steering) rest();
     };
+    // the pool of light on the name, in pixels from the name's corner
+    let steering = false;
+    const light = (x, y) => { wallName.style.setProperty('--lxp', (x * wallName.offsetWidth).toFixed(1) + 'px'); wallName.style.setProperty('--lyp', (y * wallName.offsetHeight).toFixed(1) + 'px'); };
+    const rest = () => light(lensAt[0], lensAt[1]);
     new ResizeObserver(draw).observe(hero);
     addEventListener('load', draw);
+    document.fonts && document.fonts.ready.then(draw);
+    // the show: wait for the title card, build the name, then switch the lens on
+    const intro = $('#intro');
+    const begin = () => { draw(); hero.classList.add('is-assembled'); setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 1900); };
+    if (!intro || intro.classList.contains('is-done')) begin();
+    else { const mo = new MutationObserver(() => { if (intro.classList.contains('is-done')) { mo.disconnect(); begin(); } }); mo.observe(intro, { attributes: true, attributeFilter: ['class'] }); }
+    // the O beats with the soundtrack's kick, and the mascot nods
+    kx.onKick = () => {
+      if (reduce || !hero.classList.contains('is-lit')) return;
+      if (lens.animate) lens.animate([{ scale: 1.1, filter: 'drop-shadow(0 0 22px #fff) drop-shadow(0 0 70px rgba(25,230,255,.9))' }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
+      if (bot && bot.animate) bot.animate([{ translate: '0 0' }, { translate: '0 -5%', offset: .35 }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
+    };
+    // a boop glitches the face, cyan and magenta apart, like a bad signal
+    const faceArt = bot && bot.classList.contains('mascot--face') && $('.mascot__dir', bot);
+    if (faceArt && faceArt.animate && !reduce) bot.addEventListener('click', () => faceArt.animate([
+      { filter: 'drop-shadow(-8px 0 0 rgba(25,230,255,.85)) drop-shadow(8px 0 0 rgba(255,43,214,.85))', translate: '3px 0' },
+      { filter: 'drop-shadow(6px 0 0 rgba(25,230,255,.8)) drop-shadow(-6px 0 0 rgba(255,43,214,.8))', translate: '-3px 0', offset: .35 },
+      { filter: 'drop-shadow(-3px 0 0 rgba(25,230,255,.6)) drop-shadow(3px 0 0 rgba(255,43,214,.6))', translate: '1px 0', offset: .7 },
+      { filter: 'drop-shadow(0 0 0 rgba(25,230,255,0)) drop-shadow(0 0 0 rgba(255,43,214,0))', translate: '0 0' }], { duration: 380, easing: 'steps(6)' }));
     if (!reduce) {
-      // the mouse steers the light: the pool on the name, the slide's lean and the shadow it throws
-      let tx = .5, ty = .62, x = .5, y = .62, raf = 0;
+      // the mouse steers the pool of light on the name
+      let tx = .5, ty = .5, x = .5, y = .5, raf = 0;
       const step = () => {
         x += (tx - x) * .08; y += (ty - y) * .08;
-        wallName.style.setProperty('--lx', (x * 100).toFixed(2) + '%'); wallName.style.setProperty('--ly', (y * 100).toFixed(2) + '%');
-        screenBox.style.setProperty('--sx', ((.5 - x) * -90 + 30).toFixed(1) + 'px'); screenBox.style.setProperty('--sy', ((.5 - y) * 30 - 38).toFixed(1) + 'px');
-        frameBox.style.setProperty('--ty', ((x - .5) * 10).toFixed(2) + 'deg'); frameBox.style.setProperty('--tx', ((.5 - y) * 4).toFixed(2) + 'deg');
+        light(x, y);
         raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(step) : 0;
       };
       const aim = (nx, ny) => { tx = nx; ty = ny; if (!raf) raf = requestAnimationFrame(step); };
       hero.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
+        if (!steering) { steering = true; x = lensAt[0]; y = lensAt[1]; }
         const n = wallName.getBoundingClientRect();
         aim(Math.max(0, Math.min(1, (e.clientX - n.left) / n.width)), Math.max(.1, Math.min(1.2, (e.clientY - n.top) / n.height)));
       });
-      hero.addEventListener('pointerleave', () => aim(.5, .62));
+      hero.addEventListener('pointerleave', () => aim(lensAt[0], lensAt[1]));
     }
   }
 

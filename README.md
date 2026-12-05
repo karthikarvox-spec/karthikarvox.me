@@ -60,7 +60,7 @@ Check with `dig karthikarvox.me +short`; it should list the four A addresses.
 
 - Copy and sections: `index.html`. Each `<section data-slide="...">` is one slide; the presenter bar reads
   the `data-slide` name, and the arrow keys move between sections.
-- Styles: `css/site.css`. Behaviour (intro card, projector slideshow, builds, presenter bar, videos,
+- Styles: `css/site.css`. Behaviour (intro card, title name and soundtrack, builds, presenter bar, videos,
   layout builder, exhibition wall, gallery viewer, Lenis smooth scrolling): `js/site.js`.
 - Speaker hologram (Hello slide): `.holo` in `index.html` is a CSS 3D scene, no library. A projector pad beams up
   the portrait `assets/karthikeyan-cyber.webp`, and the role, name and talk sit on panels at different depths
@@ -78,7 +78,11 @@ Check with `dig karthikarvox.me +short`; it should list the four A addresses.
   and bump the `?v=` on its import in `orbit.js`.
 - After changing the CSS or JS, bump the `?v=` number on their links in `index.html` so visitors get the
   new files instead of a cached copy.
-- Projector slides: the `.screen__img` images in the title slide. Videos play their YouTube video in place.
+- Title slide: the nickname KARVOX in Major Mono Display, built from letters that fly in (`.hero__letters`). My face
+  stands between KAR and VOX as the mascot (`assets/mascot/face-directions.webp`, a 3x3 sheet of head turns that
+  follow the pointer). The O glows and beats with the soundtrack, which `js/site.js` makes in the browser with Web
+  Audio (no audio file); it is on by default and starts on the first click, tap or key where the browser blocks
+  autoplay. Videos play their YouTube video in place.
 - Gallery viewer: decks (`.deck`) and the exhibition wall (`.expo__item`) open their project in the viewer on
   the page, through `data-work="<id>"`. Each project's title, label, Behance link and images are in the
   `<script id="works">` JSON at the end of `index.html`: every image is `[file, width, height]`, read from
