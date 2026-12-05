@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/site.css?v=24">
 <script>var d=document.documentElement;d.classList.add('js');if(matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches)d.classList.add('orbit-3d')</script>
 </head>
 <body>
@@ -50,6 +50,8 @@
   <section class="slide hero" id="title" data-slide="Title slide" aria-labelledby="hero-name">
     <div class="beam" aria-hidden="true"></div>
     <h1 class="hero__name" id="hero-name"><span class="sr-only">Karthikeyan S, presentation and visual designer</span><span aria-hidden="true">Karthikeyan</span></h1>
+    <!-- the projector: the mascot throws a cone of light that carries the slide and lights the name on the wall behind (drawn by site.js) -->
+    <div class="hero__cone" aria-hidden="true"></div>
 
     <figure class="screen" aria-label="Slides from decks I designed, playing one after another">
       <div class="screen__frame">
@@ -344,6 +346,7 @@
   <button type="button" class="presenter__btn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
   <p class="presenter__now" aria-live="polite"><b id="now-n">01</b><span>/ 08</span><em id="now-t">Title slide</em></p>
   <button type="button" class="presenter__btn" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  <button type="button" class="presenter__btn presenter__sound" id="sound" aria-pressed="false" aria-label="Soundtrack" title="Soundtrack"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 </nav>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
@@ -372,7 +375,7 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=11" defer></script>
+<script src="js/site.js?v=13" defer></script>
 <script type="module" src="js/orbit.js?v=7"></script>
 </body>
 </html>

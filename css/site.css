@@ -108,14 +108,31 @@ a { color: inherit; }
 .hero__name {
   grid-column: 1 / -1; grid-row: 1; align-self: start; z-index: 0; text-align: center; user-select: none; margin-top: clamp(8px, 2vw, 32px);
   font: 800 clamp(64px, 14.6vw, 250px)/.82 var(--display); letter-spacing: -.045em; font-variation-settings: "wdth" 84, "opsz" 96;
-  background: linear-gradient(180deg, #ffffff 30%, rgba(242, 243, 248, .18) 92%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* the name is on the wall: only the projector's light shows it, a pool of light that site.js moves with the pointer */
+  --lx: 50%; --ly: 62%;
+  background: radial-gradient(circle clamp(340px, 46vw, 820px) at var(--lx) var(--ly), #fff 0, #fff 30%, #dfe8ff 48%, rgba(170, 190, 255, .5) 72%, rgba(242, 243, 248, .14) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 28px rgba(107, 150, 255, .28));
 }
-.screen { grid-column: 3; grid-row: 1 / 3; align-self: start; z-index: 1; margin: clamp(96px, 10.4vw, 170px) 0 0; perspective: 1400px; }
+/* the cone of light from the mascot to the slide; site.js sets its shape (--cone) and where it starts (--ax, --ay) */
+.hero__cone {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease) .5s;
+  clip-path: var(--cone, none);
+  background: radial-gradient(circle var(--ar, 900px) at var(--ax, 10%) var(--ay, 80%), rgba(255, 255, 255, .85) 0, rgba(25, 230, 255, .5) 3%, rgba(90, 150, 255, .24) 30%, rgba(122, 92, 255, .1) 70%, rgba(122, 92, 255, .03) 100%);
+  animation: cone-flicker 6s steps(1) infinite;
+}
+.hero.has-cone .hero__cone { opacity: 1; }
+@keyframes cone-flicker { 0%, 100% { filter: none; } 38% { filter: brightness(.72); } 39.5% { filter: none; } 41% { filter: brightness(.85); } 42% { filter: none; } }
+.screen { position: relative; grid-column: 3; grid-row: 1 / 3; align-self: start; z-index: 1; margin: clamp(96px, 10.4vw, 170px) 0 0; perspective: 1400px; }
+/* the shadow the floating slide throws on the wall, away from the light */
+.screen::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; z-index: -1; border-radius: 12px; background: rgba(3, 4, 10, .78); filter: blur(26px); transform: translate(var(--sx, 30px), var(--sy, -38px)) scale(1.04); }
 .screen__frame {
   position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--card);
-  box-shadow: 0 40px 120px -20px rgba(107, 132, 255, .45), 0 0 0 1px var(--line);
-  transform: rotateX(8deg) rotateY(-2deg); transform-origin: 50% 100%; transition: transform 1.2s var(--ease);
+  box-shadow: 0 0 0 1px rgba(25, 230, 255, .55), 0 0 44px -6px rgba(25, 230, 255, .6), 0 40px 120px -20px rgba(107, 132, 255, .55);
+  transform: rotateX(calc(7deg + var(--tx, 0deg))) rotateY(calc(-9deg + var(--ty, 0deg))); transform-origin: 50% 60%; transition: transform 1.2s var(--ease);
+  animation: screen-float 7s ease-in-out infinite alternate;
 }
+.screen__frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .1) 0 1px, transparent 1px 4px), linear-gradient(105deg, rgba(25, 230, 255, .16), transparent 30%); }
+@keyframes screen-float { from { translate: 0 -5px; } to { translate: 0 6px; } }
 .screen:hover .screen__frame { transform: rotateX(2deg) rotateY(0); }
 .screen__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .9s var(--ease), transform 3.4s linear; }
 .screen__img.is-on { opacity: 1; transform: none; }
@@ -512,7 +529,15 @@ a { color: inherit; }
 .presenter__btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .2s; }
 .presenter__btn:hover { background: rgba(242, 243, 248, .1); }
 .presenter__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.presenter__now { display: flex; align-items: baseline; gap: 6px; padding: 0 10px; min-width: 190px; font-size: 14px; color: var(--muted); }
+/* the soundtrack switch: four bars that dance while it plays */
+.presenter__sound { margin-left: 2px; }
+.presenter__sound span { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+.presenter__sound i { width: 2.5px; height: 4px; border-radius: 2px; background: var(--muted); transform-origin: 50% 100%; transition: background-color .2s; }
+.presenter__sound i:nth-child(2) { height: 9px; } .presenter__sound i:nth-child(3) { height: 6px; } .presenter__sound i:nth-child(4) { height: 12px; }
+.presenter__sound[aria-pressed="true"] i { height: 14px; background: #19e6ff; animation: sound-bar .9s ease-in-out infinite alternate; }
+.presenter__sound[aria-pressed="true"] i:nth-child(2) { animation-delay: -.3s; } .presenter__sound[aria-pressed="true"] i:nth-child(3) { animation-delay: -.65s; } .presenter__sound[aria-pressed="true"] i:nth-child(4) { animation-delay: -.15s; }
+@keyframes sound-bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.presenter__now { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; padding: 0 10px; min-width: 190px; font-size: 14px; color: var(--muted); }
 .presenter__now b { font: 700 15px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .presenter__now em { font-style: normal; color: var(--soft); margin-left: 6px; white-space: nowrap; }
 .progress { position: fixed; z-index: 61; inset: 0 0 auto; height: 3px; }
@@ -671,6 +696,7 @@ html.is-viewing { overflow: hidden; }
   .viewer__fig.from-next, .viewer__fig.from-prev, .viewer__fig.from-open, .gallery.is-built .expo__item { animation: none; }
   .holo__pad::before, .holo__pad::after, .holo__beam i, .holo__beam i::before, .holo__ring i, .holo__shot, .holo__shot img, .holo__shot::after, .holo__split, .holo__scan, .holo__chip, .holo__tag i, .holo__term u, .holo__name::before, .holo__name::after { animation: none; }
   .holo__scan, .timeline::after { display: none; }
+  .hero__cone, .screen__frame, .presenter__sound[aria-pressed="true"] i { animation: none; }
   .timeline li.is-now::before, .timeline li.is-now time::after, .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
   .js .gallery:not(.is-built) .expo__item { opacity: 1; }
 }

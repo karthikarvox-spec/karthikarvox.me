@@ -92,6 +92,80 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* ---- the soundtrack: a slow synth loop made in the browser (Web Audio, no audio file). Off until the button is pressed. ---- */
+  const soundBtn = $('#sound');
+  if (soundBtn && (window.AudioContext || window.webkitAudioContext)) {
+    let ac = null, out = null, echo = null, drone = [], tick = 0, next = 0, n = 0, playing = false;
+    const ROOTS = [55, 43.65, 65.41, 49]; // A, F, C, G: two bars each
+    const SCALE = [1, 1.2, 1.335, 1.5, 1.8, 2, 2.4, 3]; // minor pentatonic above the root
+    const LEAD = [0, -1, 3, -1, 5, -1, 3, 4, -1, 2, -1, 5, 6, -1, 4, -1, 0, -1, 3, -1, 5, 7, -1, 4, -1, 2, 3, -1, 6, -1, 5, -1];
+    const voice = (type, freq, t, len, vol, cutoff, to) => {
+      const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+      o.type = type; o.frequency.setValueAtTime(freq, t); f.type = 'lowpass'; f.frequency.setValueAtTime(cutoff, t); f.frequency.exponentialRampToValueAtTime(Math.max(120, cutoff * .3), t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(f); f.connect(g); g.connect(to); o.start(t); o.stop(t + len + .05);
+      return o;
+    };
+    let noise = null;
+    const hat = (t, vol) => {
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = noise; f.type = 'highpass'; f.frequency.value = 7500;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + .05);
+      s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + .06);
+    };
+    const STEP = 60 / 92 / 4; // sixteenth notes at 92 beats a minute
+    const schedule = () => {
+      while (next < ac.currentTime + .25) {
+        const bar = Math.floor(n / 16), s = n % 16, root = ROOTS[Math.floor(bar / 2) % ROOTS.length];
+        if (s === 0) drone.forEach((o, k) => o.frequency.setTargetAtTime(root * (k === 2 ? 2 : 1) * (k === 1 ? 1.006 : 1), next, .4));
+        if (s % 8 === 0) { const k = voice('sine', 110, next, .32, .5, 600, out); k.frequency.exponentialRampToValueAtTime(42, next + .14); }
+        if (s % 4 === 2) hat(next, .05); else if (s % 2 === 1 && bar % 2) hat(next, .018);
+        if (s % 4 === 0 || s === 6 || s === 11) voice('sawtooth', root * 2, next, .22, .1, 900, out);
+        const note = LEAD[n % LEAD.length];
+        if (note >= 0 && bar >= 2) voice(bar % 8 < 4 ? 'triangle' : 'square', root * 4 * SCALE[note], next, .28, bar % 8 < 4 ? .11 : .045, 2600, echo);
+        next += STEP; n++;
+      }
+    };
+    const build = () => {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = ac.createDynamicsCompressor();
+      out = ac.createGain(); out.gain.value = 0; out.connect(comp); comp.connect(ac.destination);
+      const delay = ac.createDelay(1), back = ac.createGain(), wet = ac.createGain();
+      delay.delayTime.value = STEP * 3; back.gain.value = .42; wet.gain.value = .5;
+      echo = ac.createGain(); echo.connect(out); echo.connect(delay); delay.connect(back); back.connect(delay); delay.connect(wet); wet.connect(out);
+      // the pad underneath: two detuned saws and an octave, behind a filter that slowly opens and closes
+      const padF = ac.createBiquadFilter(), padG = ac.createGain(), lfo = ac.createOscillator(), lfoG = ac.createGain();
+      padF.type = 'lowpass'; padF.frequency.value = 420; padF.Q.value = 4; padG.gain.value = .11;
+      lfo.frequency.value = .07; lfoG.gain.value = 260; lfo.connect(lfoG); lfoG.connect(padF.frequency); lfo.start();
+      drone = ['sawtooth', 'sawtooth', 'sine'].map((type, k) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = 55 * (k === 2 ? 2 : 1); o.connect(padF); o.start(); return o; });
+      padF.connect(padG); padG.connect(out);
+      noise = ac.createBuffer(1, ac.sampleRate * .1, ac.sampleRate);
+      const d = noise.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+    };
+    const play = on => {
+      if (on && !ac) build();
+      if (!ac) return;
+      playing = on;
+      soundBtn.setAttribute('aria-pressed', String(on));
+      soundBtn.title = on ? 'Soundtrack on' : 'Soundtrack';
+      clearInterval(tick);
+      out.gain.cancelScheduledValues(ac.currentTime);
+      if (on) {
+        ac.resume(); next = ac.currentTime + .08;
+        out.gain.setTargetAtTime(.42, ac.currentTime, .6);
+        tick = setInterval(schedule, 60);
+      } else {
+        out.gain.setTargetAtTime(0, ac.currentTime, .12);
+        setTimeout(() => { if (!playing) ac.suspend(); }, 700);
+      }
+    };
+    soundBtn.addEventListener('click', () => play(!playing));
+    // quiet when the tab is in the background, and while a video on the page is playing
+    let wasOn = false;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { wasOn = playing; play(false); } else if (wasOn) play(true); });
+    kx.sound = { pause: () => play(false) };
+  } else if (soundBtn) soundBtn.hidden = true;
+
   /* ---- the projector: real slides from my decks, one after another ---- */
   const imgs = $$('.screen__img'), count = $('#screen-n'), pause = $('#screen-pause');
   let k = 0, timer = null, paused = reduce;
@@ -123,6 +197,7 @@
     btn.setAttribute('aria-label', 'Play video: ' + title);
     btn.addEventListener('click', () => {
       if (btn.querySelector('iframe')) return;
+      if (kx.sound) kx.sound.pause(); // the video brings its own sound
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
       f.title = title;
@@ -159,6 +234,49 @@
       clearInterval(cyc);
       if (e.isIntersecting && auto) cyc = setInterval(() => { if (!auto) return clearInterval(cyc); j = (j + 1) % order.length; lay(order[j]); }, 2600);
     }), { threshold: .4 }).observe(slide);
+  }
+
+  /* ---- the projector: a cone of light from the mascot to the slide, and a pool of light on the name that follows the mouse ---- */
+  const hero = $('#title'), cone = $('.hero__cone'), bot = $('#mascot'), screenBox = $('.screen'), frameBox = $('.screen__frame'), wallName = $('.hero__name');
+  if (hero && cone && bot && frameBox && wallName) {
+    // the outline around the mascot's lens and the slide's four corners
+    const hull = pts => {
+      pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const half = list => { const out = []; for (const p of list) { while (out.length > 1 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop(); out.push(p); } out.pop(); return out; };
+      return half(pts).concat(half(pts.slice().reverse()));
+    };
+    const draw = () => {
+      const h = hero.getBoundingClientRect(), m = bot.getBoundingClientRect(), s = screenBox.getBoundingClientRect();
+      const top = s.top - h.top, left = s.left - h.left, fh = s.width * 9 / 16;
+      const ax = m.left - h.left + m.width * .5, ay = m.top - h.top + m.height * .42, lens = m.width * .12;
+      const corners = [[left, top], [left + s.width, top], [left + s.width, top + fh], [left, top + fh]];
+      const shape = hull([[ax - lens, ay - lens], [ax + lens, ay + lens], [ax - lens, ay + lens], [ax + lens, ay - lens], ...corners]);
+      hero.style.setProperty('--cone', `polygon(${shape.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`);
+      hero.style.setProperty('--ax', ax.toFixed(1) + 'px'); hero.style.setProperty('--ay', ay.toFixed(1) + 'px');
+      hero.style.setProperty('--ar', Math.max(...corners.map(p => Math.hypot(p[0] - ax, p[1] - ay))).toFixed(0) + 'px');
+      hero.classList.add('has-cone');
+    };
+    new ResizeObserver(draw).observe(hero);
+    addEventListener('load', draw);
+    if (!reduce) {
+      // the mouse steers the light: the pool on the name, the slide's lean and the shadow it throws
+      let tx = .5, ty = .62, x = .5, y = .62, raf = 0;
+      const step = () => {
+        x += (tx - x) * .08; y += (ty - y) * .08;
+        wallName.style.setProperty('--lx', (x * 100).toFixed(2) + '%'); wallName.style.setProperty('--ly', (y * 100).toFixed(2) + '%');
+        screenBox.style.setProperty('--sx', ((.5 - x) * -90 + 30).toFixed(1) + 'px'); screenBox.style.setProperty('--sy', ((.5 - y) * 30 - 38).toFixed(1) + 'px');
+        frameBox.style.setProperty('--ty', ((x - .5) * 10).toFixed(2) + 'deg'); frameBox.style.setProperty('--tx', ((.5 - y) * 4).toFixed(2) + 'deg');
+        raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(step) : 0;
+      };
+      const aim = (nx, ny) => { tx = nx; ty = ny; if (!raf) raf = requestAnimationFrame(step); };
+      hero.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const n = wallName.getBoundingClientRect();
+        aim(Math.max(0, Math.min(1, (e.clientX - n.left) / n.width)), Math.max(.1, Math.min(1.2, (e.clientY - n.top) / n.height)));
+      });
+      hero.addEventListener('pointerleave', () => aim(.5, .62));
+    }
   }
 
   /* ---- the speaker hologram: turns slowly by itself, turns to face the mouse, and pulls its layers apart on hover or tap ---- */
