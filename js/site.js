@@ -378,6 +378,35 @@
       };
       addEventListener('pointermove', e => { ptr = { x: e.clientX, y: e.clientY }; aim(); }, { passive: true });
       addEventListener('scroll', aim, { passive: true });
+    } else {
+      // touch screens have no pointer to follow: the head turns to where a finger lands, and glances around between touches
+      let seen = true, back = 0, busyUntil = 0;
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(mascot);
+      const toward = (x, y) => {
+        const b = mascot.getBoundingClientRect(), dx = x - (b.left + b.width / 2), dy = y - (b.top + b.height / 2);
+        return Math.hypot(dx, dy) < DEAD ? 'center' : CLOCK[(Math.round(Math.atan2(dy, dx) / SECTOR) + CLOCK.length) % CLOCK.length];
+      };
+      addEventListener('pointerdown', e => {
+        if (!seen || mascot.contains(e.target)) return;
+        look(toward(e.clientX, e.clientY)); busyUntil = Date.now() + 1600;
+        clearTimeout(back); back = setTimeout(() => look('center'), 1500);
+      }, { passive: true });
+      if (!reduce) setInterval(() => {
+        if (!seen || document.hidden || Date.now() < busyUntil) return;
+        look(CLOCK[Math.floor(Math.random() * CLOCK.length)]);
+        clearTimeout(back); back = setTimeout(() => look('center'), 900);
+      }, 3400);
+      mascot.addEventListener('click', () => { busyUntil = Date.now() + 1800; clearTimeout(back); });
+    }
+    // my face has head turns but no drawn reactions, so a boop plays a move instead: a nod, a shake, then a roll of the head
+    if (mascot.classList.contains('mascot--face')) {
+      const MOVES = [['down', 'center', 'down', 'center'], ['left', 'right', 'left', 'right', 'center'], [...CLOCK, 'right', 'center']];
+      let move = 0, steps = [];
+      mascot.addEventListener('click', () => {
+        steps.forEach(clearTimeout);
+        const m = MOVES[move++ % MOVES.length];
+        steps = m.map((d, k) => setTimeout(() => look(d), reduce ? 0 : k * (m.length > 6 ? 90 : 150)));
+      });
     }
     const PAYOFFS = ['heart', 'sparkle', 'delighted'];
     const SQUASH = [

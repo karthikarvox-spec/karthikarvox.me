@@ -79,6 +79,8 @@ a { color: inherit; }
   padding: 16px var(--gut); background: linear-gradient(rgba(7, 8, 15, .9) 30%, transparent); transition: background-color .3s, box-shadow .3s;
 }
 .top.is-scrolled { background: rgba(7, 8, 15, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+/* the art inside my name: K-art-hikeyan */
+.art { font: inherit; background-image: linear-gradient(100deg, #19e6ff, #7a5cff 55%, #ff2bd6); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 8px rgba(25, 230, 255, .45)); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--display); letter-spacing: -.01em; text-decoration: none; }
 .top__nav { display: flex; gap: 28px; }
 .top__nav a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
@@ -140,7 +142,7 @@ a { color: inherit; }
 /* the ray from the mascot up into the lens */
 .hero__letters { white-space: nowrap; }
 /* the mascot stands between KAR and VOX, the size of a letter, and pops in last */
-.hero__letters .mascot { display: inline-block; width: calc(var(--fs) * 1.04); margin: calc(var(--fs) * -.2) calc(var(--fs) * -.1) 0 calc(var(--fs) * -.13); vertical-align: calc(var(--fs) * -.012); }
+.hero__letters .mascot { display: inline-block; width: calc(var(--fs) * 1.04); margin: calc(var(--fs) * -.199) calc(var(--fs) * -.1) calc(var(--fs) * -.2) calc(var(--fs) * -.13); vertical-align: top; } /* hung from the top of the line: a button's baseline differs between browsers */
 /* here the mascot is my own face, in place of the little screen: nine drawn head turns that follow the pointer */
 .mascot--face .mascot__dir { background-image: url("../assets/mascot/face-directions.webp"); filter: drop-shadow(0 0 calc(var(--fs) * .04) rgba(25, 230, 255, .3)); }
 .mascot--face .mascot__react { display: none; }
@@ -656,7 +658,9 @@ html.is-viewing { overflow: hidden; }
 @media (max-width: 1000px) {
   .top { grid-template-columns: 1fr auto; } .top__nav { display: none; }
   .hero { grid-template-columns: var(--gut) 1fr var(--gut); grid-template-rows: 1fr auto auto; padding-top: 96px; row-gap: 28px; }
-  .hero__name { grid-row: 1; --fs: 18vw; }
+  .hero__name { grid-row: 1; --fs: 21vw; margin-top: 36vw; }
+  /* on small screens my face stands above the name, in the middle */
+  .hero__letters .mascot { position: absolute; left: 50%; bottom: calc(100% + var(--fs) * .16); width: 36vw; margin: 0 0 0 -18vw; }
   .hero__left { grid-column: 2; grid-row: 2; }
   .hero__right { grid-column: 2; grid-row: 3; justify-self: start; }
   .about__grid, .system__grid { grid-template-columns: 1fr; }
