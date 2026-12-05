@@ -1,8 +1,9 @@
 # karthikarvox.me
 
-Portfolio site for Karthikeyan S. One static page: `index.html`, the kit CSS and scripts under `assets/`,
-the drawn pictures under `assets/img/`, the real tool icons under `assets/icons/`, the resume PDF under
-`assets/`. No build step. Open `index.html` over any static server (not `file://`, the scripts are modules).
+Portfolio site for Karthikeyan S, built as a deck ("Now presenting"). One static page: `index.html`,
+`css/site.css`, `js/site.js`, the tool icons under `assets/icons/` and the resume PDF under `assets/`.
+No build step. Work images and the profile photo load from Behance; the videos load from YouTube only
+when a visitor presses play.
 
 ## Preview locally
 
@@ -57,8 +58,13 @@ Check with `dig karthikarvox.me +short`; it should list the four A addresses.
 
 ## Editing
 
-- Copy and sections: `index.html`. Every section is one or two screens tall by design; keep that when adding content.
-- Pictures: `assets/img/*.svg` (drawn; swap any for a real screenshot of the same ratio, 4:3 for the cards and process,
-  and keep the `alt` text honest).
-- Share image: `share.jpg` beside `index.html` is what links show on LinkedIn and chat apps.
+- Copy and sections: `index.html`. Each `<section data-slide="...">` is one slide; the presenter bar reads
+  the `data-slide` name, and the arrow keys move between sections.
+- Styles: `css/site.css`. Behaviour (intro card, projector slideshow, builds, presenter bar, videos,
+  layout builder): `js/site.js`.
+- After changing the CSS or JS, bump the `?v=` number on their links in `index.html` so visitors get the
+  new files instead of a cached copy.
+- Projector slides: the `.screen__img` images in the title slide. Decks, gallery and videos each link to
+  their Behance project or YouTube video.
+- Share image: `share.jpg` (1200x630) is what links show on LinkedIn and chat apps.
 - Resume: replace `assets/Karthikeyan-S-Resume.pdf` and keep the file name.
