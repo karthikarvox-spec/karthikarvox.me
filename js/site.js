@@ -228,7 +228,7 @@
     }), { threshold: .4 }).observe(slide);
   }
 
-  /* ---- the name: it assembles from loose shapes with the mascot standing between the letters; then its O switches on and
+  /* ---- the name: it decodes from random glyphs with the mascot standing between the letters; then its O switches on and
      beats with the soundtrack, and the mascot nods along. The mouse steers the pool of light on the letters. ---- */
   const hero = $('#title'), bot = $('#mascot'), wallName = $('.hero__name'), lens = $('.hero__lens');
   if (hero && wallName && lens) {
@@ -252,7 +252,24 @@
     document.fonts && document.fonts.ready.then(draw);
     // the show: wait for the title card, build the name, then switch the lens on
     const intro = $('#intro');
-    const begin = () => { draw(); hero.classList.add('is-assembled'); setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 1900); };
+    // the decode: each letter flickers through glyphs in neon, and they lock in one by one from K to X
+    const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/+=#', NEON = ['#19e6ff', '#7a5cff', '#ff2bd6'];
+    const decode = () => {
+      const real = letters.map(l => l.textContent), t0 = performance.now(), lockAt = letters.map((l, j) => 620 + j * 170);
+      const locked = letters.map(() => false);
+      letters.forEach(l => l.classList.add('is-code'));
+      const tick = setInterval(() => {
+        const t = performance.now() - t0;
+        letters.forEach((l, j) => {
+          if (locked[j]) return;
+          if (t >= lockAt[j]) { locked[j] = true; l.textContent = real[j]; l.classList.remove('is-code'); l.classList.add('is-locked'); l.style.removeProperty('--c'); return; }
+          l.textContent = GLYPHS[Math.random() * GLYPHS.length | 0];
+          l.style.setProperty('--c', NEON[Math.random() * 3 | 0]);
+        });
+        if (locked.every(Boolean)) clearInterval(tick);
+      }, 60);
+    };
+    const begin = () => { draw(); hero.classList.add('is-assembled'); if (!reduce) decode(); setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 1750); };
     if (!intro || intro.classList.contains('is-done')) begin();
     else { const mo = new MutationObserver(() => { if (intro.classList.contains('is-done')) { mo.disconnect(); begin(); } }); mo.observe(intro, { attributes: true, attributeFilter: ['class'] }); }
     // the O beats with the soundtrack's kick, and the mascot nods
@@ -311,8 +328,11 @@
         if (e.isIntersecting && !on) { on = true; raf = requestAnimationFrame(frame); }
         else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
       })).observe(holo);
+      // a finger steers it too: press and slide sideways to turn it, let go and it drifts again
+      holo.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') over = true; });
+      ['pointerup', 'pointercancel'].forEach(k => holo.addEventListener(k, e => { if (e.pointerType !== 'mouse') over = false; }));
       holo.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' && !over) return;
         const r = holo.getBoundingClientRect();
         px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
         py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
