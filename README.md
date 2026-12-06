@@ -2,8 +2,7 @@
 
 Portfolio site for Karthikeyan S, built as a deck ("Now presenting"). One static page: `index.html`,
 `css/site.css`, `js/site.js`, the tool icons under `assets/icons/` and the resume PDF under `assets/`.
-No build step. Work images and the profile photo load from Behance; the videos load from YouTube only
-when a visitor presses play.
+No build step. Work images and the profile photo load from Behance; the brand pitch boards are in `assets/pitch/`.
 
 ## Preview locally
 
@@ -60,7 +59,7 @@ Check with `dig karthikarvox.me +short`; it should list the four A addresses.
 
 - Copy and sections: `index.html`. Each `<section data-slide="...">` is one slide; the presenter bar reads
   the `data-slide` name, and the arrow keys move between sections.
-- Styles: `css/site.css`. Behaviour (intro card, title name and soundtrack, builds, presenter bar, videos,
+- Styles: `css/site.css`. Behaviour (intro card, title name and soundtrack, builds, presenter bar,
   layout builder, exhibition wall, gallery viewer, Lenis smooth scrolling): `js/site.js`.
 - Speaker hologram (Hello slide): `.holo` in `index.html` is a CSS 3D scene, no library. A projector pad beams up
   the portrait `assets/karthikeyan-cyber.webp`, and the role, name and talk sit on panels at different depths
@@ -82,12 +81,15 @@ Check with `dig karthikarvox.me +short`; it should list the four A addresses.
   stands between KAR and VOX as the mascot (`assets/mascot/face-directions.webp`, a 3x3 sheet of head turns that
   follow the pointer). The O glows and beats with the soundtrack, which `js/site.js` makes in the browser with Web
   Audio (no audio file); it is on by default and starts on the first click, tap or key where the browser blocks
-  autoplay. Videos play their YouTube video in place.
+  autoplay.
 - Gallery viewer: decks (`.deck`) and the exhibition wall (`.expo__item`) open their project in the viewer on
   the page, through `data-work="<id>"`. Each project's title, label, Behance link and images are in the
   `<script id="works">` JSON at the end of `index.html`: every image is `[file, width, height]`, read from
   Behance's `project_modules/1400/` folder (add `"max_1200"` as a fourth value when only that size exists).
   Its filmstrip thumbnail is `assets/work/<file name up to the first dot>.webp`, 360px on the long side.
   A link to `#work/<id>` opens a project directly, and the back button closes it.
+- Brand pitches: four concept decks (`.pitch` cards) under a tab switcher (`.swap`) that shows each deck's cover from `assets/pitch/<brand>-cover.webp`. Their boards are 1600px WebP files in `assets/pitch/`, listed in
+  the `works` JSON under `pitch-<brand>` with `"base": "assets/pitch/"` (a project with `base` loads from this site
+  instead of Behance, and one without `u` hides the Behance link). The figure on each card is typed in `index.html`.
 - Share image: `share.jpg` (1200x630) is what links show on LinkedIn and chat apps.
 - Resume: replace `assets/Karthikeyan-S-Resume.pdf` and keep the file name.

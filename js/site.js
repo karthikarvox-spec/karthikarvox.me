@@ -203,26 +203,6 @@
     kx.sound = { pause: () => play(false) };
   } else if (soundBtn) soundBtn.hidden = true;
 
-  /* ---- videos: YouTube loads only when you press play ---- */
-  $$('.video').forEach(btn => {
-    const title = $('.video__t', btn).textContent;
-    btn.setAttribute('aria-label', 'Play video: ' + title);
-    btn.addEventListener('click', () => {
-      if (btn.querySelector('iframe')) return;
-      if (kx.sound) kx.sound.pause(); // the video brings its own sound
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
-      f.title = title;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      const box = document.createElement('div');
-      box.className = 'video is-playing';
-      box.append(f);
-      btn.replaceWith(box);
-      f.focus();
-    });
-  });
-
   /* ---- the slide builder: the same parts rebuild into each layout ---- */
   const parts = {
     title: ['b-t', 'b-s', 'b-img'],
@@ -456,6 +436,36 @@
     }
   }
 
+  /* ---- brand pitches: the same slide in each brand's voice ---- */
+  const swap = $('.swap');
+  if (swap) {
+    const tabs = $$('[role="tab"]', swap), shots = $$('.swap__stage img', swap), say = $('#swap-say'), panel = $('#swap-panel');
+    let on = 0, timer = 0;
+    const pick = (i, focus) => {
+      on = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === on)); t.tabIndex = j === on ? 0 : -1; });
+      shots.forEach((im, j) => im.classList.toggle('is-on', j === on));
+      swap.style.setProperty('--brand', tabs[on].dataset.brand);
+      say.textContent = tabs[on].dataset.say;
+      panel.setAttribute('aria-labelledby', tabs[on].id);
+      if (focus) tabs[on].focus();
+    };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); pick(i); });
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); e.stopPropagation(); stop(); pick(on + (e.key === 'ArrowRight' ? 1 : -1), true);
+      });
+    });
+    // it turns by itself while on screen, until someone picks a brand
+    if (!reduce) new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !timer) timer = setInterval(() => pick(on + 1), 3200);
+      else if (!e.isIntersecting) stop();
+    }), { threshold: .4 }).observe(swap);
+    swap.addEventListener('pointerenter', stop);
+  }
+
   /* ---- the gallery viewer: every image of a project, here on the page ---- */
   const dlg = $('#viewer'), data = $('#works');
   if (dlg && data && dlg.showModal) {
@@ -464,7 +474,7 @@
     const fig = $('#viewer-fig'), img = $('#viewer-img'), stage = $('#viewer-stage'), strip = $('#viewer-strip'), hint = $('#viewer-hint');
     const vN = $('#viewer-n'), vOf = $('#viewer-of'), vUnit = $('#viewer-unit'), vT = $('#viewer-t'), vM = $('#viewer-m'), vBe = $('#viewer-be');
     const prevB = $('#viewer-prev'), nextB = $('#viewer-next');
-    const big = it => CDN + (it[3] || '1400') + '/' + it[0];
+    const big = it => work.base ? new URL(work.base + it[0], document.baseURI).href : CDN + (it[3] || '1400') + '/' + it[0];
     const thumb = it => new URL('assets/work/' + it[0].split('.')[0] + '.webp', document.baseURI).href;
     const pad = n => String(n).padStart(2, '0');
     let work = null, at = 0, opener = null, pushed = false;
@@ -504,7 +514,7 @@
       const w = works[id];
       if (!w) return;
       work = w; opener = from || null;
-      vT.textContent = w.t; vM.textContent = w.m; vBe.href = w.u;
+      vT.textContent = w.t; vM.textContent = w.m; vBe.hidden = !w.u; if (w.u) vBe.href = w.u;
       vOf.textContent = pad(w.img.length);
       prevB.setAttribute('aria-label', `Previous ${w.unit}`);
       nextB.setAttribute('aria-label', `Next ${w.unit}`);

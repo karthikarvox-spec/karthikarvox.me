@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Figtree:wght@400;500;600&family=Chakra+Petch:wght@600;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=40">
+<link rel="stylesheet" href="css/site.css?v=44">
 <script>var d=document.documentElement;d.classList.add('js');if(matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches)d.classList.add('orbit-3d')</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
   </a>
   <nav class="top__nav" aria-label="Slides">
     <a href="#decks">Decks</a>
-    <a href="#motion">Motion</a>
+    <a href="#brands">Brands</a>
     <a href="#system">System</a>
     <a href="#journey">Journey</a>
   </nav>
@@ -186,22 +186,56 @@
     </div>
   </section>
 
-  <!-- 04 MOTION -->
-  <section class="slide motion" id="motion" data-slide="Motion" aria-labelledby="motion-h">
+  <!-- 04 BRAND PITCHES -->
+  <section class="slide brands" id="brands" data-slide="Brand pitches" aria-labelledby="brands-h">
     <div class="wrap">
-      <p class="slide-no" data-build><b>04</b> Motion</p>
-      <h2 id="motion-h" data-build>Things that move</h2>
-      <p class="lede" data-build>Explainer videos and campaign pieces from my motion-graphics years. Press play; nothing loads from YouTube until you do.</p>
+      <p class="slide-no" data-build><b>04</b> Brand pitches</p>
+      <h2 id="brands-h" data-build>One deck, four brand voices</h2>
+      <p class="lede" data-build>The same 13-slide quarterly review, designed the way each brand would tell it, with real figures from their public results. Open one to see its boards.</p>
+      <ul class="tally" data-build>
+        <li><b>4</b> brand voices</li>
+        <li><b>52</b> slides, 13 per deck</li>
+        <li><b>22</b> presentation boards</li>
+        <li><b>100%</b> figures from public results</li>
+      </ul>
+      <div class="swap" data-build style="--brand: #e50914">
+        <div class="swap__bar">
+          <p class="swap__q">Same slide, four brands: <b>the cover</b></p>
+          <div class="swap__tabs" role="tablist" aria-label="Brand">
+            <button type="button" role="tab" id="swap-t-netflix" aria-controls="swap-panel" aria-selected="true" data-brand="#e50914" data-say="A streaming home screen: one hero image, a Play button, chapters instead of sections.">Netflix</button>
+            <button type="button" role="tab" id="swap-t-google" aria-controls="swap-panel" aria-selected="false" tabindex="-1" data-brand="#4285f4" data-say="Friendly and light: soft colour shapes, a portrait and plenty of white space.">Google</button>
+            <button type="button" role="tab" id="swap-t-amazon" aria-controls="swap-panel" aria-selected="false" tabindex="-1" data-brand="#ff9900" data-say="A press release first: plain headline, dateline and the customer in the picture.">Amazon</button>
+            <button type="button" role="tab" id="swap-t-apple" aria-controls="swap-panel" aria-selected="false" tabindex="-1" data-brand="#0a84ff" data-say="A keynote opener: centred headline, two buttons and the product on a quiet stage.">Apple</button>
+          </div>
+        </div>
+        <div class="swap__stage" id="swap-panel" role="tabpanel" aria-labelledby="swap-t-netflix">
+          <img class="is-on" src="assets/pitch/netflix-cover.webp" alt="Netflix-style cover slide: Approaching one billion" width="1280" height="720" loading="lazy">
+          <img src="assets/pitch/google-cover.webp" alt="Google-style cover slide: A billion Gemini users" width="1280" height="720" loading="lazy">
+          <img src="assets/pitch/amazon-cover.webp" alt="Amazon-style cover slide: 1.5 billion items arrived same day or overnight" width="1280" height="720" loading="lazy">
+          <img src="assets/pitch/apple-cover.webp" alt="Apple-style cover slide: Our best year ever" width="1280" height="720" loading="lazy">
+        </div>
+        <p class="swap__say" id="swap-say" aria-live="polite">A streaming home screen: one hero image, a Play button, chapters instead of sections.</p>
+      </div>
       <div class="reel">
-        <button class="video" type="button" data-build data-yt="hMsBbCJwQQE"><img src="https://i.ytimg.com/vi/hMsBbCJwQQE/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">Domino's #EasyOrder</span></button>
-        <button class="video" type="button" data-build data-yt="8ATgMGfedP8"><img src="https://i.ytimg.com/vi/8ATgMGfedP8/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">Cards Against Humanity's Black Friday campaign</span></button>
-        <button class="video" type="button" data-build data-yt="ZlLTPIKd3ho"><img src="https://i.ytimg.com/vi/ZlLTPIKd3ho/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">A Very Special Bank Account</span></button>
-        <button class="video" type="button" data-build data-yt="EQ8wdYIH-N4"><img src="https://i.ytimg.com/vi/EQ8wdYIH-N4/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">The Frog in Hot Water</span></button>
-        <button class="video" type="button" data-build data-yt="VFS8nIoTbDs"><img src="https://i.ytimg.com/vi/VFS8nIoTbDs/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">Wharfedale Technologies at SAPPHIRE NOW</span></button>
-        <button class="video" type="button" data-build data-yt="GS1lWfd8uyc"><img src="https://i.ytimg.com/vi/GS1lWfd8uyc/hqdefault.jpg" alt="" loading="lazy"><span class="video__play" aria-hidden="true"></span><span class="video__t">A sign of wisdom</span></button>
+        <a class="pitch" style="--brand: #e50914" data-build href="#work/pitch-netflix" data-work="pitch-netflix" aria-haspopup="dialog">
+          <img src="assets/pitch/netflix-1.webp" alt="Netflix-style deck cover: Approaching one billion, over a close-up of an eye in red light" width="1600" height="900" loading="lazy">
+          <span class="pitch__meta"><b>Netflix</b><em>A quarterly review told as a streaming home screen.</em><span class="pitch__sw" aria-hidden="true"><span style="background: #e50914"></span><span style="background: #b20710"></span><span style="background: #141414"></span><span style="background: #ffffff"></span></span><span class="pitch__stat"><strong>$12.9B</strong>Q3 2026 revenue, up 12%</span><i>5 boards</i></span>
+        </a>
+        <a class="pitch" style="--brand: #4285f4" data-build href="#work/pitch-google" data-work="pitch-google" aria-haspopup="dialog">
+          <img src="assets/pitch/google-1.webp" alt="Google-style deck board: Alphabet's Q3 in 13 slides, with soft colour shapes and a portrait" width="1600" height="1180" loading="lazy">
+          <span class="pitch__meta"><b>Google</b><em>Alphabet's Q3 in 13 slides, with playful shapes and colour.</em><span class="pitch__sw" aria-hidden="true"><span style="background: #4285f4"></span><span style="background: #ea4335"></span><span style="background: #fbbc05"></span><span style="background: #34a853"></span></span><span class="pitch__stat"><strong>$127.6B</strong>Alphabet Q3 revenue, up 25%</span><i>6 boards</i></span>
+        </a>
+        <a class="pitch" style="--brand: #ff9900" data-build href="#work/pitch-amazon" data-work="pitch-amazon" aria-haspopup="dialog">
+          <img src="assets/pitch/amazon-1.webp" alt="Amazon-style deck board: Work backwards, with memo pages pinned on kraft paper" width="1600" height="1240" loading="lazy">
+          <span class="pitch__meta"><b>Amazon</b><em>Q3 as a six-page memo, working backwards from the customer.</em><span class="pitch__sw" aria-hidden="true"><span style="background: #ff9900"></span><span style="background: #232f3e"></span><span style="background: #d9c7a3"></span><span style="background: #ffffff"></span></span><span class="pitch__stat"><strong>$201.9B</strong>Q3 2026 net sales, up 12%</span><i>6 boards</i></span>
+        </a>
+        <a class="pitch" style="--brand: #0a84ff" data-build href="#work/pitch-apple" data-work="pitch-apple" aria-haspopup="dialog">
+          <img src="assets/pitch/apple-1.webp" alt="Apple-style deck board: Fiscal 2026, as a keynote, with a grid of highlight tiles" width="1600" height="1180" loading="lazy">
+          <span class="pitch__meta"><b>Apple</b><em>Fiscal 2026 as a keynote, in thirteen slides.</em><span class="pitch__sw" aria-hidden="true"><span style="background: #0071e3"></span><span style="background: #1d1d1f"></span><span style="background: #f5f5f7"></span><span style="background: #ffffff"></span></span><span class="pitch__stat"><strong>$479B</strong>Fiscal 2026 revenue, up 15%</span><i>5 boards</i></span>
+        </a>
       </div>
     </div>
-    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Kinetic type</span><span>Explainers</span><span>Slide transitions</span><span>Video backgrounds</span><span>Overlay builds</span><span>Kinetic type</span><span>Explainers</span><span>Slide transitions</span><span>Video backgrounds</span><span>Overlay builds</span></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Netflix</span><span>Google</span><span>Amazon</span><span>Apple</span><span>Netflix</span><span>Google</span><span>Amazon</span><span>Apple</span></div></div>
   </section>
 
   <!-- 05 SYSTEM -->
@@ -247,50 +281,32 @@
   <section class="slide gallery" id="gallery" data-slide="Off the deck" aria-labelledby="gallery-h">
     <div class="wrap">
       <p class="slide-no" data-build><b>06</b> Off the deck</p>
-      <h2 id="gallery-h" data-build>Posters, packs and brands</h2>
-      <p class="lede" data-build>From my agency years: film poster tributes, packaging, festival campaigns, logos and a website.</p>
+      <h2 id="gallery-h" data-build>Packaging, brands and photo art</h2>
+      <p class="lede" data-build>From my agency years: product packaging, a brand website, a logo folio and double exposure photo art.</p>
       <div class="expo">
-        <a class="expo__item is-on" href="#work/master" data-work="master" aria-haspopup="dialog" style="--k: 0; --pos: 50% 22%">
-          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/f8449790880627.5e22e39bd5083.jpg" alt="Master film poster tribute with neon title" loading="lazy">
-          <span class="expo__no" aria-hidden="true">01</span>
-          <span class="expo__label" aria-hidden="true">Master</span>
-          <span class="expo__info"><b>Master</b><em>Poster tribute · 2020</em><i>2 images</i></span>
-        </a>
-        <a class="expo__item" href="#work/vpoil" data-work="vpoil" aria-haspopup="dialog" style="--k: 1; --pos: 50% 50%">
+        <a class="expo__item is-on" href="#work/vpoil" data-work="vpoil" aria-haspopup="dialog" style="--k: 0; --pos: 50% 50%">
           <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/c34a6574069867.Y3JvcCwxOTYyLDE1MzUsMTg5LDEyNDg.jpg" alt="VP oil bottles on a green kitchen scene" loading="lazy">
-          <span class="expo__no" aria-hidden="true">02</span>
+          <span class="expo__no" aria-hidden="true">01</span>
           <span class="expo__label" aria-hidden="true">VP oil</span>
           <span class="expo__info"><b>VP oil</b><em>Packaging · 2018</em><i>6 images</i></span>
         </a>
-        <a class="expo__item" href="#work/vsv" data-work="vsv" aria-haspopup="dialog" style="--k: 2; --pos: 50% 0%">
+        <a class="expo__item" href="#work/vsv" data-work="vsv" aria-haspopup="dialog" style="--k: 1; --pos: 50% 0%">
           <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/2d778669042033.5b72ebf1c456f.jpg" alt="VSV Communications website and brand pages" loading="lazy">
-          <span class="expo__no" aria-hidden="true">03</span>
+          <span class="expo__no" aria-hidden="true">02</span>
           <span class="expo__label" aria-hidden="true">VSV Communications</span>
           <span class="expo__info"><b>VSV Communications</b><em>Web and brand · 2018</em><i>2 images</i></span>
         </a>
-        <a class="expo__item" href="#work/sarkar" data-work="sarkar" aria-haspopup="dialog" style="--k: 3; --pos: 60% 50%">
-          <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/b7b02467370017.Y3JvcCwxMDc2LDg0Miw5MCww.jpg" alt="Sarkar first-look poster redesign over a city at night" loading="lazy">
-          <span class="expo__no" aria-hidden="true">04</span>
-          <span class="expo__label" aria-hidden="true">Sarkar</span>
-          <span class="expo__info"><b>Sarkar</b><em>First-look redesign · 2018</em><i>3 images</i></span>
-        </a>
-        <a class="expo__item" href="#work/diwali" data-work="diwali" aria-haspopup="dialog" style="--k: 4; --pos: 50% 50%">
-          <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/11fd6b86749093.Y3JvcCw4NjUsNjc2LDI2NywzNg.jpg" alt="Happy Diwali festival graphic" loading="lazy">
-          <span class="expo__no" aria-hidden="true">05</span>
-          <span class="expo__label" aria-hidden="true">Diwali</span>
-          <span class="expo__info"><b>Diwali</b><em>Festival campaign · 2019</em><i>3 images</i></span>
-        </a>
-        <a class="expo__item" href="#work/logos" data-work="logos" aria-haspopup="dialog" style="--k: 5; --pos: 50% 50%">
+        <a class="expo__item" href="#work/logos" data-work="logos" aria-haspopup="dialog" style="--k: 2; --pos: 50% 50%">
           <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/0f030468841515.5b6b2943a369c.jpg" alt="A logo from my logo folio" loading="lazy">
-          <span class="expo__no" aria-hidden="true">06</span>
+          <span class="expo__no" aria-hidden="true">03</span>
           <span class="expo__label" aria-hidden="true">Logo folio</span>
           <span class="expo__info"><b>Logo folio</b><em>Logos · 2018</em><i>7 images</i></span>
         </a>
-        <a class="expo__item" href="#work/wedding" data-work="wedding" aria-haspopup="dialog" style="--k: 6; --pos: 50% 30%">
-          <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/227d8590568039.Y3JvcCw5OTksNzgyLDAsMA.jpg" alt="Wedding card artwork with the couple in traditional dress" loading="lazy">
-          <span class="expo__no" aria-hidden="true">07</span>
-          <span class="expo__label" aria-hidden="true">Wedding card</span>
-          <span class="expo__info"><b>Wedding card</b><em>Print · 2020</em><i>3 images</i></span>
+        <a class="expo__item" href="#work/dexpo" data-work="dexpo" aria-haspopup="dialog" style="--k: 3; --pos: 50% 50%">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/f10f8f67355473.5b374b104c91d.jpg" alt="Double exposure artwork: a rhino with a misty pine forest blended into its back" loading="lazy">
+          <span class="expo__no" aria-hidden="true">04</span>
+          <span class="expo__label" aria-hidden="true">Double Exposure</span>
+          <span class="expo__info"><b>Double Exposure</b><em>Photo manipulation · 2018</em><i>5 images</i></span>
         </a>
       </div>
       <span class="expo__cursor" aria-hidden="true">Open</span>
@@ -361,12 +377,12 @@
   </div>
   <ol class="viewer__strip" id="viewer-strip" aria-label="All images in this project"></ol>
 </dialog>
-<script type="application/json" id="works">{"kinetic":{"t":"Kinetic","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218389557/Kinetic-Presentation","unit":"slide","img":[["4c58fc218389557.67a0ef0f7c0e9.jpg",1400,782],["cab610218389557.67a0ef0f7b94d.jpg",1400,788],["7751b6218389557.67a0ef0f7b401.jpg",1400,788],["5507a4218389557.67a0ef0f7c556.jpg",1400,788],["f86a6d218389557.67a0ef0f7d3a3.jpg",1400,788],["c258be218389557.67a0ef0f7cc83.jpg",1400,788]]},"fintech":{"t":"Fintech and SaaS","m":"Product deck · 2026","u":"https://www.behance.net/gallery/257791269/Fintech-SaaS-Presentation-Slides-Made-with-Deck","unit":"slide","img":[["585874257791269.6ae386eb9d61c.png",1400,788],["eda0f9257791269.6ae386ea3e52d.png",1400,788],["3db5a2257791269.6ae386ea3e992.png",1400,788],["fc3077257791269.6ae386ea3d9e8.png",1400,788],["4f1ab9257791269.6ae386ea3d5cb.png",1400,788],["c99cab257791269.6ae386ea3d11b.png",1400,788],["e0b81e257791269.6ae386ea3ee1d.png",1400,788],["b769ba257791269.6ae386ea3e1b0.png",1400,788],["5fb93e257791269.6ae386ea3de28.png",1400,788],["f2a898257791269.6ae386eb13d10.png",1400,788],["177aea257791269.6ae386eb12cb2.png",1400,788],["2986af257791269.6ae386eb1429d.png",1400,788],["0c3019257791269.6ae386eb13878.png",1400,788],["86f954257791269.6ae386eb1337a.png",1400,788],["b4ecf4257791269.6ae386eb14744.png",1400,788]]},"pharmacy":{"t":"Pharmacy","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218387877/Pharmacy-Pitch-Deck-Presentation","unit":"slide","img":[["0120e0218387877.67a0ea7740865.jpg",1400,782],["651fb6218387877.67a0ea773f51a.png",1400,788],["85ba7f218387877.67a0ea77400c7.png",1400,788],["1d0c1f218387877.67a0ea773fc17.png",1400,788],["0e8d7d218387877.67a0ea774194e.png",1400,788],["462bd5218387877.67a0ea7741224.png",1400,788],["9038d8218387877.67a0ea773f025.png",1400,790],["4e6d24218387877.67a0ea773e894.png",1400,788],["b1ecc5218387877.67a0ea7740d52.png",1400,788]]},"abstract":{"t":"Abstract","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218387061/Pitch-Deck-Abstract-Presentations","unit":"slide","img":[["33a692218387061.67a0e82014772.jpg",1400,782],["dd0979218387061.67a0e82012d56.png",1400,788],["b23516218387061.67a0e82014292.png",1400,788],["7d53af218387061.67a0e8201536d.png",1400,788],["15554f218387061.67a0e820120c7.png",1400,788],["c626a2218387061.67a0e8201348f.png",1400,788],["e0d3eb218387061.67a0e82013ba3.png",1400,788],["8785b6218387061.67a0e82015a66.png",1400,788],["6a9d8d218387061.67a0e8201261c.png",1400,788],["567092218387061.67a0e82014c66.png",1400,788]]},"master":{"t":"Master","m":"Poster tribute · 2020","u":"https://www.behance.net/gallery/90880627/Master","unit":"image","img":[["f8449790880627.5e22e39bd5083.jpg",1400,1950],["d33d8490880627.5e22e39bd484e.jpg",1400,788]]},"vpoil":{"t":"VP oil","m":"Packaging · 2018","u":"https://www.behance.net/gallery/74069867/VP-oil","unit":"image","img":[["af5eb774069867.5c2060326a179.jpg",1400,853],["46d06974069867.5c2060326918a.jpg",1400,1979],["254e1874069867.5c20603269dbe.jpg",1400,426],["e4695a74069867.5c206032699ce.jpg",1400,426],["c5a73c74069867.5c206032695e4.jpg",1400,426],["ca74ff74069867.5c2060326a58e.jpg",1400,933]]},"vsv":{"t":"VSV Communications","m":"Web and brand · 2018","u":"https://www.behance.net/gallery/69042033/VSV-Communication","unit":"page","img":[["2d778669042033.5b72ebf1c456f.jpg",1400,8355],["73639569042033.5b72bba30c658.jpg",1400,4281]]},"sarkar":{"t":"Sarkar","m":"First-look redesign · 2018","u":"https://www.behance.net/gallery/67370017/Sarkar-Firstlook-Redesign","unit":"image","img":[["1324a167370017.5b37147313cc8.jpg",1400,842],["f0c90a67370017.5b37732c9def9.jpg",1400,842],["32750267370017.5b371473140cd.jpg",1400,1867]]},"diwali":{"t":"Diwali","m":"Festival campaign · 2019","u":"https://www.behance.net/gallery/86749093/Diwali","unit":"image","img":[["0dba3a86749093.5da36ae40045b.jpg",1400,788],["ed06aa86749093.5da36ae400bb4.jpg",1400,788],["fdc7bb86749093.5da36ae401327.jpg",1400,957]]},"logos":{"t":"Logo folio","m":"Logos · 2018","u":"https://www.behance.net/gallery/68841515/Logo-Folio","unit":"logo","img":[["0f030468841515.5b6b2943a369c.jpg",1400,853],["9b9b0968841515.5b6b2943a3096.jpg",1400,853],["89839468841515.5b6b2943a2cbd.jpg",1400,853],["3efe7a68841515.5b6b2943a28d8.jpg",1400,853],["ca59a668841515.5b6b2943a3a90.jpg",1400,853],["ec945968841515.5b6b2943a2295.jpg",1400,853],["3d973068841515.5ba2946d6940d.jpg",1400,853]]},"wedding":{"t":"Wedding card","m":"Print · 2020","u":"https://www.behance.net/gallery/90568039/Wedding-card","unit":"image","img":[["69f3d690568039.5e1b268652e9a.jpg",1400,761],["aef45e90568039.5e1b268607f80.jpg",1080,1818,"max_1200"],["844c0590568039.5e1b268608569.jpg",1080,1818,"max_1200"]]}}</script>
+<script type="application/json" id="works">{"kinetic":{"t":"Kinetic","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218389557/Kinetic-Presentation","unit":"slide","img":[["4c58fc218389557.67a0ef0f7c0e9.jpg",1400,782],["cab610218389557.67a0ef0f7b94d.jpg",1400,788],["7751b6218389557.67a0ef0f7b401.jpg",1400,788],["5507a4218389557.67a0ef0f7c556.jpg",1400,788],["f86a6d218389557.67a0ef0f7d3a3.jpg",1400,788],["c258be218389557.67a0ef0f7cc83.jpg",1400,788]]},"fintech":{"t":"Fintech and SaaS","m":"Product deck · 2026","u":"https://www.behance.net/gallery/257791269/Fintech-SaaS-Presentation-Slides-Made-with-Deck","unit":"slide","img":[["585874257791269.6ae386eb9d61c.png",1400,788],["eda0f9257791269.6ae386ea3e52d.png",1400,788],["3db5a2257791269.6ae386ea3e992.png",1400,788],["fc3077257791269.6ae386ea3d9e8.png",1400,788],["4f1ab9257791269.6ae386ea3d5cb.png",1400,788],["c99cab257791269.6ae386ea3d11b.png",1400,788],["e0b81e257791269.6ae386ea3ee1d.png",1400,788],["b769ba257791269.6ae386ea3e1b0.png",1400,788],["5fb93e257791269.6ae386ea3de28.png",1400,788],["f2a898257791269.6ae386eb13d10.png",1400,788],["177aea257791269.6ae386eb12cb2.png",1400,788],["2986af257791269.6ae386eb1429d.png",1400,788],["0c3019257791269.6ae386eb13878.png",1400,788],["86f954257791269.6ae386eb1337a.png",1400,788],["b4ecf4257791269.6ae386eb14744.png",1400,788]]},"pharmacy":{"t":"Pharmacy","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218387877/Pharmacy-Pitch-Deck-Presentation","unit":"slide","img":[["0120e0218387877.67a0ea7740865.jpg",1400,782],["651fb6218387877.67a0ea773f51a.png",1400,788],["85ba7f218387877.67a0ea77400c7.png",1400,788],["1d0c1f218387877.67a0ea773fc17.png",1400,788],["0e8d7d218387877.67a0ea774194e.png",1400,788],["462bd5218387877.67a0ea7741224.png",1400,788],["9038d8218387877.67a0ea773f025.png",1400,790],["4e6d24218387877.67a0ea773e894.png",1400,788],["b1ecc5218387877.67a0ea7740d52.png",1400,788]]},"abstract":{"t":"Abstract","m":"Pitch deck · 2025","u":"https://www.behance.net/gallery/218387061/Pitch-Deck-Abstract-Presentations","unit":"slide","img":[["33a692218387061.67a0e82014772.jpg",1400,782],["dd0979218387061.67a0e82012d56.png",1400,788],["b23516218387061.67a0e82014292.png",1400,788],["7d53af218387061.67a0e8201536d.png",1400,788],["15554f218387061.67a0e820120c7.png",1400,788],["c626a2218387061.67a0e8201348f.png",1400,788],["e0d3eb218387061.67a0e82013ba3.png",1400,788],["8785b6218387061.67a0e82015a66.png",1400,788],["6a9d8d218387061.67a0e8201261c.png",1400,788],["567092218387061.67a0e82014c66.png",1400,788]]},"vpoil":{"t":"VP oil","m":"Packaging · 2018","u":"https://www.behance.net/gallery/74069867/VP-oil","unit":"image","img":[["af5eb774069867.5c2060326a179.jpg",1400,853],["46d06974069867.5c2060326918a.jpg",1400,1979],["254e1874069867.5c20603269dbe.jpg",1400,426],["e4695a74069867.5c206032699ce.jpg",1400,426],["c5a73c74069867.5c206032695e4.jpg",1400,426],["ca74ff74069867.5c2060326a58e.jpg",1400,933]]},"vsv":{"t":"VSV Communications","m":"Web and brand · 2018","u":"https://www.behance.net/gallery/69042033/VSV-Communication","unit":"page","img":[["2d778669042033.5b72ebf1c456f.jpg",1400,8355],["73639569042033.5b72bba30c658.jpg",1400,4281]]},"logos":{"t":"Logo folio","m":"Logos · 2018","u":"https://www.behance.net/gallery/68841515/Logo-Folio","unit":"logo","img":[["0f030468841515.5b6b2943a369c.jpg",1400,853],["9b9b0968841515.5b6b2943a3096.jpg",1400,853],["89839468841515.5b6b2943a2cbd.jpg",1400,853],["3efe7a68841515.5b6b2943a28d8.jpg",1400,853],["ca59a668841515.5b6b2943a3a90.jpg",1400,853],["ec945968841515.5b6b2943a2295.jpg",1400,853],["3d973068841515.5ba2946d6940d.jpg",1400,853]]},"dexpo":{"t":"Double Exposure","m":"Photo manipulation · 2018","u":"https://www.behance.net/gallery/67355473/Double-Exposure","unit":"image","img":[["f10f8f67355473.5b374b104c91d.jpg",1400,936],["09ac7467355473.5b374b104d03b.jpg",1400,837],["e9cabb67355473.5b374b104bb77.jpg",1400,933],["48e57e67355473.5b374b104b3a2.jpg",1400,671],["b428c367355473.5b374b104c344.jpg",1400,671]]},"pitch-netflix":{"t":"Netflix style pitch","m":"Concept deck · 2026","unit":"board","base":"assets/pitch/","img":[["netflix-1.webp",1600,900],["netflix-2.webp",1600,1234],["netflix-3.webp",1600,860],["netflix-4.webp",1600,1152],["netflix-5.webp",1600,1373]]},"pitch-google":{"t":"Google style pitch","m":"Concept deck · 2026","unit":"board","base":"assets/pitch/","img":[["google-1.webp",1600,1180],["google-2.webp",1600,1040],["google-3.webp",1600,780],["google-4.webp",1600,1180],["google-5.webp",1600,1182],["google-6.webp",1600,840]]},"pitch-amazon":{"t":"Amazon style pitch","m":"Concept deck · 2026","unit":"board","base":"assets/pitch/","img":[["amazon-1.webp",1600,1240],["amazon-2.webp",1600,1040],["amazon-3.webp",1600,900],["amazon-4.webp",1600,1316],["amazon-5.webp",1600,1171],["amazon-6.webp",1600,980]]},"pitch-apple":{"t":"Apple style pitch","m":"Concept deck · 2026","unit":"board","base":"assets/pitch/","img":[["apple-1.webp",1600,1180],["apple-2.webp",1600,1687],["apple-3.webp",1600,1040],["apple-4.webp",1600,1175],["apple-5.webp",1600,918]]}}</script>
 
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=23" defer></script>
+<script src="js/site.js?v=25" defer></script>
 <script type="module" src="js/orbit.js?v=7"></script>
 </body>
 </html>
