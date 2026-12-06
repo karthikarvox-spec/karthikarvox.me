@@ -228,7 +228,7 @@
     }), { threshold: .4 }).observe(slide);
   }
 
-  /* ---- the name: it decodes from random glyphs with the mascot standing between the letters; then its O switches on and
+  /* ---- the name: it is drawn as lines with the mascot standing between the letters; then its O switches on and
      beats with the soundtrack, and the mascot nods along. The mouse steers the pool of light on the letters. ---- */
   const hero = $('#title'), bot = $('#mascot'), wallName = $('.hero__name'), lens = $('.hero__lens');
   if (hero && wallName && lens) {
@@ -252,24 +252,40 @@
     document.fonts && document.fonts.ready.then(draw);
     // the show: wait for the title card, build the name, then switch the lens on
     const intro = $('#intro');
-    // the decode: each letter flickers through glyphs in neon, and they lock in one by one from K to X
-    const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/+=#', NEON = ['#19e6ff', '#7a5cff', '#ff2bd6'];
-    const decode = () => {
-      const real = letters.map(l => l.textContent), t0 = performance.now(), lockAt = letters.map((l, j) => 620 + j * 170);
-      const locked = letters.map(() => false);
-      letters.forEach(l => l.classList.add('is-code'));
-      const tick = setInterval(() => {
-        const t = performance.now() - t0;
-        letters.forEach((l, j) => {
-          if (locked[j]) return;
-          if (t >= lockAt[j]) { locked[j] = true; l.textContent = real[j]; l.classList.remove('is-code'); l.classList.add('is-locked'); l.style.removeProperty('--c'); return; }
-          l.textContent = GLYPHS[Math.random() * GLYPHS.length | 0];
-          l.style.setProperty('--c', NEON[Math.random() * 3 | 0]);
-        });
-        if (locked.every(Boolean)) clearInterval(tick);
-      }, 60);
+    // the drawing: every letter is traced as a line, K to X, the way you would draw it with a pen; when a tracing closes,
+    // the real letter takes its place. One SVG lies over the name and is taken away at the end.
+    const assemble = () => {
+      const NS = 'http://www.w3.org/2000/svg', hr = hero.getBoundingClientRect();
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'hero__trace'); svg.setAttribute('viewBox', `0 0 ${hr.width} ${hr.height}`); svg.setAttribute('aria-hidden', 'true');
+      const DRAW = 850, GAP = 170, T0 = 150, probe = document.createElement('canvas').getContext('2d');
+      letters.forEach((l, j) => {
+        const r = l.getBoundingClientRect(), cs = getComputedStyle(l), fs = parseFloat(cs.fontSize), ch = l.textContent.toUpperCase();
+        probe.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+        const m = probe.measureText(ch), asc = m.fontBoundingBoxAscent || fs * .8, desc = m.fontBoundingBoxDescent || fs * .2;
+        const t = document.createElementNS(NS, 'text'), len = fs * 9, at = T0 + j * GAP;
+        t.textContent = ch;
+        t.setAttribute('x', r.left - hr.left); t.setAttribute('y', r.top - hr.top + (r.height - (asc + desc)) / 2 + asc);
+        t.style.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+        t.style.strokeDasharray = len; t.style.strokeDashoffset = len;
+        svg.append(t);
+        t.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: DRAW, delay: at, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+        t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: at + DRAW, fill: 'forwards' });
+        setTimeout(() => { l.classList.remove('is-wait'); l.classList.add('is-locked'); }, at + DRAW);
+      });
+      hero.append(svg);
+      setTimeout(() => svg.remove(), T0 + (letters.length - 1) * GAP + DRAW + 400);
     };
-    const begin = () => { draw(); hero.classList.add('is-assembled'); if (!reduce) decode(); setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 1750); };
+    const begin = () => {
+      draw(); hero.classList.add('is-assembled');
+      if (!reduce) {
+        letters.forEach(l => l.classList.add('is-wait'));
+        // the tracing needs the real letter shapes, so wait for the face (but never for long)
+        const face = document.fonts ? document.fonts.load('400 100px "Major Mono Display"') : Promise.resolve();
+        Promise.race([face, new Promise(r => setTimeout(r, 1200))]).then(assemble, assemble);
+      }
+      setTimeout(() => hero.classList.add('is-lit'), reduce ? 0 : 2000);
+    };
     if (!intro || intro.classList.contains('is-done')) begin();
     else { const mo = new MutationObserver(() => { if (intro.classList.contains('is-done')) { mo.disconnect(); begin(); } }); mo.observe(intro, { attributes: true, attributeFilter: ['class'] }); }
     // the O beats with the soundtrack's kick, and the mascot nods

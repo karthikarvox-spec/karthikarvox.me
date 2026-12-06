@@ -113,8 +113,9 @@ a { color: inherit; }
   grid-column: 1 / -1; grid-row: 1; align-self: center; z-index: 1; --fs: clamp(48px, 16vw, 300px); text-align: center; user-select: none; margin-top: clamp(8px, 2vw, 32px);
   font: 400 var(--fs)/.86 "Major Mono Display", var(--tech); letter-spacing: -.04em; text-transform: uppercase; /* my nickname, in a face built from triangles and circles */
 }
-/* the name decodes: every letter runs through random glyphs in neon, then locks in from left to right (site.js). Each letter is lit by the projector's pool of light,
-   which site.js moves with the pointer (--lxp, --lyp, measured from the name's own corner; --ox is the letter's offset). */
+/* the name is drawn: each letter is traced as a cyan line, then the real letter takes its place (site.js).
+   Each letter is lit by a pool of light that site.js moves with the pointer (--lxp, --lyp, measured from the name's own
+   corner; --ox is the letter's offset). */
 .hero__name { --lxp: 50vw; --lyp: 9vw; }
 .hero__letters { display: inline-block; position: relative; }
 .hero__letters i {
@@ -123,11 +124,11 @@ a { color: inherit; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .js .hero:not(.is-assembled) .hero__letters i { opacity: 0; }
-.hero.is-assembled .hero__letters i { animation: glyph-in .18s linear backwards; animation-delay: calc(var(--k) * 45ms + .2s); }
-@keyframes glyph-in { from { opacity: 0; } }
-.hero__letters i.is-code { background: var(--c, #19e6ff); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px var(--c, #19e6ff)); opacity: .82; }
-.hero.is-assembled .hero__letters i.is-locked { animation: glyph-lock .5s var(--ease); }
-@keyframes glyph-lock { from { filter: drop-shadow(0 0 22px #19e6ff) brightness(1.6); transform: scale(1.06); } }
+.hero__letters i.is-wait { opacity: 0; }
+.hero.is-assembled .hero__letters i.is-locked { animation: trace-lock .55s var(--ease); }
+@keyframes trace-lock { from { opacity: 0; filter: drop-shadow(0 0 22px #19e6ff) brightness(1.6); transform: scale(1.05); } }
+.hero__trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; filter: drop-shadow(0 0 6px rgba(25, 230, 255, .8)); }
+.hero__trace text { fill: none; stroke: #19e6ff; stroke-width: 1.5; stroke-linecap: round; }
 /* construction lines: the cap line and base line draw across first, then fade once the letters have landed */
 .hero__letters::before, .hero__letters::after { content: ""; position: absolute; left: -6%; right: -6%; height: 1px; background: linear-gradient(90deg, transparent, #19e6ff 12% 88%, transparent); opacity: 0; transform-origin: 0 50%; }
 .hero__letters::before { top: 14%; } .hero__letters::after { bottom: 11%; }
@@ -155,7 +156,7 @@ a { color: inherit; }
 @keyframes face-pad { from { opacity: .45; scale: .86 1; } to { opacity: 1; scale: 1 1; } }
 .mascot--face.is-reacting .mascot__dir { opacity: 1; }
 .js .hero:not(.is-assembled) .hero__letters .mascot { opacity: 0; }
-.hero.is-assembled .hero__letters .mascot { animation: lens-in .7s cubic-bezier(.2, .9, .25, 1.3) backwards; animation-delay: 1.55s; }
+.hero.is-assembled .hero__letters .mascot { animation: lens-in .7s cubic-bezier(.2, .9, .25, 1.3) backwards; animation-delay: 1.8s; }
 .hero__left { grid-column: 2 / 4; grid-row: 2; align-self: end; z-index: 2; }
 .hero__say { font: 600 clamp(26px, 2.6vw, 40px)/1.05 var(--display); letter-spacing: -.025em; }
 /* the mascot: two 3x3 sprite sheets, nine head turns and nine reactions, swapped by background-position */
@@ -734,7 +735,7 @@ html.is-viewing { overflow: hidden; }
   .viewer__fig.from-next, .viewer__fig.from-prev, .viewer__fig.from-open, .gallery.is-built .expo__item { animation: none; }
   .holo__pad::before, .holo__pad::after, .holo__beam i, .holo__beam i::before, .holo__ring i, .holo__shot, .holo__shot img, .holo__shot::after, .holo__split, .holo__scan, .holo__chip, .holo__tag i, .holo__term u, .holo__name::before, .holo__name::after { animation: none; }
   .holo__scan, .timeline::after { display: none; }
-  .hero.is-assembled .hero__letters .mascot, .mascot--face::after, .presenter__sound[aria-pressed="true"] i, .hero.is-assembled .hero__letters i, .hero.is-assembled .hero__letters i.is-locked, .hero.is-lit .hero__lens, .hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: none; }
+  .hero.is-assembled .hero__letters .mascot, .mascot--face::after, .presenter__sound[aria-pressed="true"] i, .hero.is-assembled .hero__letters i.is-locked, .hero.is-lit .hero__lens, .hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: none; }
   .timeline li.is-now::before, .timeline li.is-now time::after, .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
   .js .gallery:not(.is-built) .expo__item { opacity: 1; }
 }
