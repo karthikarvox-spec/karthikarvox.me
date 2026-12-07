@@ -51,6 +51,9 @@ a { color: inherit; }
 .btn:hover { background: #ffd27a; transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn--small { height: 40px; padding: 0 16px; font-size: 15px; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.btn--ghost:hover { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px var(--amber); }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .link { color: var(--soft); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease), color .2s; padding-bottom: 2px; }
 .link:hover { color: var(--ink); background-size: 100% 1px; }
 
@@ -86,7 +89,8 @@ a { color: inherit; }
 .top__nav { display: flex; gap: 28px; }
 .top__nav a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
 .top__nav a:hover, .top__nav a[aria-current="true"] { color: var(--ink); }
-.top .btn { justify-self: end; }
+.top__cta { justify-self: end; display: flex; gap: 10px; }
+.top__cta .btn { gap: 7px; }
 
 /* ---------- slides ---------- */
 .slide { position: relative; padding-block: clamp(96px, 12vw, 160px); }
@@ -738,4 +742,10 @@ html.is-viewing { overflow: hidden; }
   .hero.is-assembled .hero__letters .mascot, .mascot--face::after, .presenter__sound[aria-pressed="true"] i, .hero.is-assembled .hero__letters i.is-locked, .hero.is-lit .hero__lens, .hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: none; }
   .timeline li.is-now::before, .timeline li.is-now time::after, .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
   .js .gallery:not(.is-built) .expo__item { opacity: 1; }
+}
+@media (max-width: 520px) {
+  .top { column-gap: 10px; }
+  .top__long, .top__cta svg { display: none; }
+  .top__cta { gap: 8px; } .top__cta .btn { padding: 0 13px; }
+  .brand { gap: 8px; font-size: 15px; white-space: nowrap; } .brand .avatar { width: 34px; height: 34px; }
 }
