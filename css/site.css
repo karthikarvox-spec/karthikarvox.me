@@ -543,6 +543,8 @@ a { color: inherit; }
 .thanks__links a::after { inset: 1px; background: linear-gradient(160deg, #160c2a, #060c1a); transition: opacity .2s; }
 .thanks__links a:hover { color: #fff; filter: drop-shadow(0 0 12px rgba(25, 230, 255, .55)); } .thanks__links a:hover::after { opacity: .78; }
 .foot { position: relative; text-shadow: 0 0 6px var(--stage), 0 0 12px var(--stage); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: auto; padding-block: 120px 96px; color: var(--muted); font-size: 14px; }
+.foot__cta { color: var(--ink); font-weight: 600; text-decoration: none; background: linear-gradient(var(--amber), var(--amber)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: color .2s; }
+.foot__cta:hover, .foot__cta:focus-visible { color: var(--amber); }
 
 /* ---------- presenter bar ---------- */
 .presenter {
