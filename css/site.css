@@ -484,38 +484,22 @@ a { color: inherit; }
 .expo.has-cursor, .expo.has-cursor .expo__item { cursor: none; }
 
 /* ---------- 07 journey ---------- */
-/* the journey as a lit circuit: a neon track with a pulse running along it, diamond nodes, and a panel per stop */
-.journey { --cy: #19e6ff; --mg: #ff2bd6; --vi: #7a5cff; --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; overflow-x: clip; }
-.journey::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50% 55% at 85% 55%, rgba(255, 43, 214, .1), transparent 70%), radial-gradient(45% 50% at 12% 60%, rgba(25, 230, 255, .08), transparent 70%); }
-.journey { isolation: isolate; }
-.timeline { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: clamp(48px, 6vw, 80px); counter-reset: stop; }
-.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: linear-gradient(90deg, rgba(25, 230, 255, .25), var(--cy) 30%, var(--vi) 65%, var(--mg)); box-shadow: 0 0 14px rgba(25, 230, 255, .5); }
-.timeline::after { content: ""; position: absolute; left: 0; top: 7px; width: 70px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, transparent, #fff); box-shadow: 0 0 16px 3px rgba(25, 230, 255, .8); animation: track-pulse 5s cubic-bezier(.5, 0, .5, 1) infinite; }
-@keyframes track-pulse-v { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 70px); opacity: 0; } }
-@keyframes track-pulse { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 70px); opacity: 0; } }
-.timeline li { --edge: var(--cy); position: relative; isolation: isolate; counter-increment: stop; padding: 54px 16px 20px; display: grid; gap: 6px; align-content: start; transition: opacity .8s var(--ease), transform .9s var(--ease), filter .25s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s; }
-.timeline li:hover { filter: drop-shadow(0 0 16px rgba(25, 230, 255, .35)); }
-/* the node: a diamond sitting on the track, wired down to its panel */
-.timeline li::before { content: ""; position: absolute; top: 3px; left: 16px; width: 14px; height: 14px; transform: rotate(45deg); background: var(--stage); box-shadow: 0 0 0 2px var(--edge), 0 0 12px var(--edge); }
-/* the panel: dark glass, a lit edge and two clipped corners */
-.timeline li::after {
-  content: ""; position: absolute; inset: 34px 0 0; z-index: -1; border: 1px solid transparent; --cut: 12px;
-  background:
-    linear-gradient(to top right, transparent calc(50% - .9px), var(--cy) calc(50% - .9px) calc(50% + .9px), transparent calc(50% + .9px)) 100% 0 / var(--cut) var(--cut) no-repeat border-box,
-    linear-gradient(to top right, transparent calc(50% - .9px), var(--mg) calc(50% - .9px) calc(50% + .9px), transparent calc(50% + .9px)) 0 100% / var(--cut) var(--cut) no-repeat border-box,
-    linear-gradient(165deg, rgba(24, 14, 46, .9), rgba(7, 12, 26, .9)) padding-box,
-    linear-gradient(135deg, rgba(25, 230, 255, .8), rgba(122, 92, 255, .5) 55%, rgba(255, 43, 214, .8)) border-box;
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-}
-.timeline time { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 clamp(28px, 3vw, 44px)/1 var(--tech); letter-spacing: -.01em; color: var(--cy); text-shadow: 0 0 18px rgba(25, 230, 255, .55); }
-.timeline time::after { content: "//0" counter(stop); font: 600 10px/1 var(--mono); letter-spacing: .16em; color: #7f93a8; text-shadow: none; }
-.timeline b { font-weight: 600; margin-top: 6px; color: #fff; }
-.timeline span { color: #a9b5cc; font-size: 15px; }
-.timeline li.is-now { --edge: var(--mg); }
-.timeline li.is-now::before { background: var(--mg); box-shadow: 0 0 0 2px var(--mg), 0 0 0 7px rgba(255, 43, 214, .22), 0 0 18px var(--mg); animation: node-now 1.8s ease-in-out infinite alternate; }
-@keyframes node-now { to { box-shadow: 0 0 0 2px var(--mg), 0 0 0 11px rgba(255, 43, 214, .08), 0 0 26px var(--mg); } }
-.timeline li.is-now time { color: #ffd9f7; text-shadow: 0 0 18px rgba(255, 43, 214, .8); }
-.timeline li.is-now time::after { content: "Now"; padding: 4px 7px; border: 1px solid var(--mg); letter-spacing: .2em; text-transform: uppercase; color: #ffe8fb; box-shadow: 0 0 10px rgba(255, 43, 214, .6), inset 0 0 8px rgba(255, 43, 214, .3); animation: holo-blink 1.6s steps(1) infinite; }
+/* the journey as one bar drawn to scale: each job is as wide as the years it lasted (--y) */
+.span { list-style: none; display: flex; gap: 6px; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; }
+.span li { flex: var(--y) 1 0; min-width: 0; }
+.span p { margin: 0; }
+.span__when { display: flex; justify-content: space-between; gap: 8px; padding-right: 14px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.span__bar { display: block; height: 16px; margin-top: 10px; border-radius: 4px; background: #3a3f5c; transform-origin: 0 50%; }
+.span li:nth-child(2) .span__bar { background: #6b7299; }
+.span li.is-now .span__bar { background: var(--amber); }
+.span li.is-now .span__when { color: var(--amber); padding-right: 0; }
+.js .span__bar { transform: scaleX(0); transition: transform 1.1s var(--ease) calc(var(--i, 0) * 90ms + .25s); }
+.js .is-built .span__bar { transform: none; }
+.span h3 { margin: 20px 0 0; padding-right: 14px; font: 600 clamp(17px, 1.7vw, 24px)/1.2 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.span .span__at { margin-top: 8px; padding-right: 14px; color: var(--soft); font-size: 15px; }
+.span .span__did { margin-top: 12px; padding-right: 14px; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 40ch; }
+.span-edu { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: clamp(28px, 3.4vw, 48px) 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.span-edu b { color: var(--soft); font-weight: 600; }
 
 /* ---------- 08 thank you ---------- */
 .thanks { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; isolation: isolate; padding-bottom: 0; }
@@ -685,6 +669,9 @@ html.is-viewing { overflow: hidden; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
+  .span { flex-direction: column; gap: 30px; } .span li { flex: none; }
+  .span__bar { width: calc(var(--y) / 7 * 100%); min-width: 44px; } .span__when { justify-content: flex-start; gap: 6px; } .span__when span + span::before { content: "· "; }
+  .span h3 { margin-top: 14px; font-size: 19px; }
   .top { grid-template-columns: 1fr auto; } .top__nav { display: none; }
   .hero { grid-template-columns: var(--gut) 1fr var(--gut); grid-template-rows: 1fr auto auto; padding-top: 96px; row-gap: 28px; }
   .hero__name { grid-row: 1; --fs: 21vw; margin-top: 36vw; }
@@ -697,10 +684,6 @@ html.is-viewing { overflow: hidden; }
   .deck-list { grid-template-columns: 1fr; }
   .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li::after { display: none; }
-  .timeline { grid-template-columns: 1fr; gap: 20px; padding-left: 34px; }
-  .timeline::before { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(rgba(25, 230, 255, .25), var(--cy) 30%, var(--vi) 65%, var(--mg)); }
-  .timeline::after { left: 5px; top: 0; width: 6px; height: 70px; background: linear-gradient(transparent, #fff); animation-name: track-pulse-v; }
-  .timeline li { padding: 18px 16px 20px; } .timeline li::after { inset: 0; } .timeline li::before { left: -34px; top: 22px; }
 }
 @media (max-width: 600px) {
   .holo-wrap { width: min(420px, 78vw); } .holo__term { left: -3cqw; } .holo__talk { right: -3cqw; }
@@ -738,9 +721,10 @@ html.is-viewing { overflow: hidden; }
   .swap__stage img { transition: none; }
   .viewer__fig.from-next, .viewer__fig.from-prev, .viewer__fig.from-open, .gallery.is-built .expo__item { animation: none; }
   .holo__pad::before, .holo__pad::after, .holo__beam i, .holo__beam i::before, .holo__ring i, .holo__shot, .holo__shot img, .holo__shot::after, .holo__split, .holo__scan, .holo__chip, .holo__tag i, .holo__term u, .holo__name::before, .holo__name::after { animation: none; }
-  .holo__scan, .timeline::after { display: none; }
+  .holo__scan { display: none; }
+  .js .span__bar { transform: none; transition: none; }
   .hero.is-assembled .hero__letters .mascot, .mascot--face::after, .presenter__sound[aria-pressed="true"] i, .hero.is-assembled .hero__letters i.is-locked, .hero.is-lit .hero__lens, .hero.is-assembled .hero__letters::before, .hero.is-assembled .hero__letters::after { animation: none; }
-  .timeline li.is-now::before, .timeline li.is-now time::after, .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
+  .thanks__floor i::before, .thanks__sig i, .thanks__big, .thanks__big::before, .thanks__big::after, .thanks__mail::after { animation: none; }
   .js .gallery:not(.is-built) .expo__item { opacity: 1; }
 }
 @media (max-width: 520px) {
