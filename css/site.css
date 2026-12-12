@@ -87,6 +87,18 @@ body:has(.intro:not(.is-done)) .gridlines b { transform: scaleX(0); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
 .btn--ghost:hover { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px var(--amber); }
 .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* buttons as keys on the departure board: square corners, capitals in the
+   technical face, a small lamp that blinks beside the label, and a glow in place of the lift */
+.led .btn { border-radius: 4px; gap: 12px; font: 600 13px/1 var(--tech); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 0 18px rgba(255, 192, 29, .35); transition: box-shadow .25s, background-color .25s; }
+.led .btn::before { content: ""; width: 8px; height: 8px; border-radius: 1px; background: currentColor; animation: lamp 1.2s steps(1) infinite; }
+.led .btn:has(svg)::before { display: none; }
+.led .btn:hover { transform: none; background: #ffd257; box-shadow: 0 0 30px rgba(255, 192, 29, .7); }
+.led .btn:active { transform: scale(.98); }
+.led .btn--small { font-size: 12px; }
+.led .btn--ghost { background: rgba(255, 192, 29, .06); color: var(--amber); box-shadow: inset 0 0 0 1px rgba(255, 192, 29, .5); }
+.led .btn--ghost:hover { background: rgba(255, 192, 29, .14); box-shadow: inset 0 0 0 1px var(--amber), 0 0 22px rgba(255, 192, 29, .35); }
+@keyframes lamp { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .led .btn::before { animation: none; } }
 .link { color: var(--soft); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease), color .2s; padding-bottom: 2px; }
 .link:hover { color: var(--ink); background-size: 100% 1px; }
 
@@ -174,6 +186,34 @@ body:has(.intro:not(.is-done)) .gridlines b { transform: scaleX(0); }
 .hero.is-lit .hero__lens::after { opacity: 1; }
 .hero.is-lit .hero__lens { animation: lens-idle 3.2s ease-in-out infinite alternate; }
 @keyframes lens-idle { from { scale: 1; } to { scale: 1.035; } }
+/* the name on an airport departure board. Each letter is a 5 by 7 block of lamps; unlit
+   lamps stay faintly visible, lit ones are yellow with a glow, and the O, the lens, burns white. */
+.is-led .hero__letters i { display: inline-grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fs) * .014); width: calc(var(--fs) * .52); height: calc(var(--fs) * .73); margin: calc(var(--fs) * .14) calc(var(--fs) * .05); vertical-align: top; background: none; }
+.js .hero .is-led .hero__letters i, .is-led .hero__letters i.is-wait { opacity: 1; }
+.hero.is-assembled .is-led .hero__letters i.is-locked { animation: none; }
+.is-led s { border-radius: 14%; background: rgba(255, 255, 255, .06); transition: background-color .12s linear, box-shadow .12s linear; transition-delay: calc(var(--g) * 48ms + .5s); }
+.is-led s.on { background: var(--amber); box-shadow: 0 0 calc(var(--fs) * .035) rgba(255, 192, 29, .75); }
+.is-led i.hero__lens s.on { background: #fff; box-shadow: 0 0 calc(var(--fs) * .05) rgba(255, 192, 29, .95); }
+.js .hero:not(.is-assembled) .is-led s.on { background: rgba(255, 255, 255, .06); box-shadow: none; }
+.is-led .hero__letters .hero__lens { background: none; filter: none; animation: none; } .is-led .hero__lens::after, .is-led .hero__letters::before, .is-led .hero__letters::after { display: none; }
+.hero:has(.is-led) .hero__trace { display: none; }
+/* the plane: it crosses the board once, left to right, and the lamps switch on in its wake (--g, above) */
+.led-plane { position: absolute; left: 0; top: 50%; width: calc(var(--fs) * .2); margin-top: calc(var(--fs) * -.075); opacity: 0; pointer-events: none; }
+.led-plane svg { display: block; width: 100%; overflow: visible; fill: var(--amber); filter: drop-shadow(0 0 8px rgba(255, 192, 29, .8)); }
+.hero.is-assembled .led-plane { animation: led-fly 2.5s linear .35s both; }
+@keyframes led-fly { 0% { left: -6%; opacity: 1; } 96% { opacity: 1; } 100% { left: 104%; opacity: 0; } }
+/* the typed line under the name */
+.led-line { position: absolute; left: calc(var(--fs) * .05); top: calc(100% + var(--fs) * .04); font: 600 max(11px, calc(var(--fs) * .085))/1 var(--tech); letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; color: var(--amber); text-shadow: 0 0 10px rgba(255, 192, 29, .55); transition: opacity .5s linear; }
+.led-line b { font-weight: 600; color: #b9a2ff; text-shadow: 0 0 10px rgba(154, 107, 255, .8); }
+.led-cursor { display: inline-block; width: .62em; height: 1em; margin-left: .3em; vertical-align: -.12em; background: var(--amber); box-shadow: 0 0 10px rgba(255, 192, 29, .7); animation: lamp 1s steps(1) infinite; }
+.hero:not(.is-lit) .led-line { opacity: 0; }
+/* the closing "Thank you." on the same board: two rows of lamps that switch on letter by letter when the slide builds */
+.thanks h2.thanks__big.is-led { --fs: clamp(84px, 9vw, 140px); letter-spacing: 0; line-height: 0; }
+.thanks__big.is-led .led-row { display: block; white-space: nowrap; }
+.thanks__big.is-led i { display: inline-grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fs) * .014); width: calc(var(--fs) * .52); height: calc(var(--fs) * .73); margin: calc(var(--fs) * .07) calc(var(--fs) * .1) calc(var(--fs) * .07) 0; }
+.thanks__big.is-led s { transition-delay: calc(var(--k) * 110ms + var(--c) * 60ms + .3s); }
+@media (prefers-reduced-motion: reduce) { .led-cursor { animation: none; } .is-led s { transition: none; } }
+.js .thanks:not(.is-built) .is-led s.on { background: rgba(255, 255, 255, .06); box-shadow: none; }
 /* the ray from the mascot up into the lens */
 .hero__letters { white-space: nowrap; }
 /* the mascot stands between KAR and VOX, the size of a letter, and pops in last */

@@ -255,6 +255,45 @@
   const hero = $('#title'), bot = $('#mascot'), wallName = $('.hero__name'), lens = $('.hero__lens');
   if (hero && wallName && lens) {
     const letters = $$('.hero__letters i');
+    // the name on an airport departure board. Every letter is a 5 by 7 block of lamps; a plane crosses the board and
+    // the lamps switch on in its wake (site.css, .is-led). Without JavaScript the plain letters stay.
+    {
+      const FONT = { K: '10001100101010011000101001001010001', A: '01110100011000111111100011000110001', R: '11110100011000111110101001001010001', V: '10001100011000110001100010101000100', O: '01110100011000110001100011000101110', X: '10001100010101000100010101000110001', T: '11111001000010000100001000010000100', H: '10001100011000111111100011000110001', N: '10001110011010110011100011000110001', Y: '10001100010101000100001000010000100', U: '10001100011000110001100011000101110', '.': '00000000000000000000000000110001100' };
+      wallName.classList.add('is-led');
+      document.documentElement.classList.add('led'); // the buttons take the board look too (site.css)
+      // the closing "Thank you." on the same board, two rows; the words stay in the page for screen readers
+      const bye = $('.thanks__big');
+      if (bye) {
+        let k = 0;
+        const row = w => '<span class="led-row" aria-hidden="true">' + [...w].map(ch => `<i style="--k:${k++}">${[...FONT[ch]].map((c, n) => `<s${c === '1' ? ' class="on"' : ''} style="--c:${n % 5}"></s>`).join('')}</i>`).join('') + '</span>';
+        bye.classList.add('is-led');
+        bye.innerHTML = '<span class="sr-only">Thank you.</span>' + row('THANK') + row('YOU.');
+      }
+      // --g counts lamp columns across the whole name (with room for the mascot after KAR), so the lamps can switch
+      // on from left to right just behind the plane that flies across the board
+      letters.forEach((l, n) => {
+        const map = FONT[l.textContent.trim().toUpperCase()];
+        if (map) l.innerHTML = [...map].map((c, k) => `<s${c === '1' ? ' class="on"' : ''} style="--g:${n * 6 + (n > 2 ? 9 : 0) + k % 5}"></s>`).join('');
+      });
+      const row = wallName.querySelector('.hero__letters');
+      if (!reduce) row.insertAdjacentHTML('beforeend', '<span class="led-plane" aria-hidden="true"><svg viewBox="0 0 30 22"><path d="M0 9h8L4 0h4l9 9h9c2 0 4 1 4 2s-2 2-4 2h-9l-9 9H4l4-9H0l-3-2z"/></svg></span>');
+      // under the name, a line that is typed, held and typed over, with the board's block cursor
+      row.insertAdjacentHTML('beforeend', '<span class="led-line" aria-hidden="true">A Karthikeyan <b>deck</b><span class="led-cursor"></span></span>');
+      if (!reduce) {
+        const word = row.querySelector('.led-line b'), WORDS = ['deck', 'brand', 'system', 'pitch', 'story'];
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        word.textContent = '';
+        (async () => {
+          while (!hero.classList.contains('is-lit')) await wait(200);
+          for (let w = 0; ; w = (w + 1) % WORDS.length) {
+            for (let k = 1; k <= WORDS[w].length; k++) { word.textContent = WORDS[w].slice(0, k); await wait(90); }
+            await wait(1700);
+            for (let k = WORDS[w].length - 1; k >= 0; k--) { word.textContent = WORDS[w].slice(0, k); await wait(45); }
+            await wait(350);
+          }
+        })();
+      }
+    }
     let lensAt = [.5, .5];
     const draw = () => {
       // layout boxes, so letters still flying in are measured where they will land
