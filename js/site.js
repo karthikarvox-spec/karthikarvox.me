@@ -92,6 +92,20 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* ---- the grid lights, in time with the soundtrack: each zip in the music sends one light along a grid line (down
+          or up a column; across a row for the second zip). With the sound off they drift on their own (site.css). ---- */
+  const lines = $('.gridlines');
+  if (lines && !reduce && lines.animate) {
+    kx.onZap = across => {
+      const set = [...lines.querySelectorAll(across ? 'b' : 'i')].filter(l => l.offsetParent !== null || getComputedStyle(l).display !== 'none');
+      const line = set[Math.floor(Math.random() * set.length)];
+      if (!line || document.hidden) return;
+      const size = across ? innerWidth : innerHeight, ax = across ? 'X' : 'Y', back = Math.random() < .5;
+      const a = `translate${ax}(-150px)`, b = `translate${ax}(${size}px)`;
+      try { line.animate([{ transform: back ? b : a }, { transform: back ? a : b }], { duration: across ? 1100 : 800, easing: 'cubic-bezier(.3, 0, .2, 1)', pseudoElement: '::after' }); } catch (e) {}
+    };
+  }
+
   /* ---- the soundtrack: a mild techno loop made in the browser: soft kick, round bass, a warm pad and echoing plucks (Web Audio, no audio file). Browsers allow sound only
      after a click, tap or key, so it starts at the visitor's first one, unless they switched it off on an earlier visit. ---- */
   const soundBtn = $('#sound');
@@ -126,6 +140,13 @@
           if (kx.onKick) setTimeout(kx.onKick, Math.max(0, (next - ac.currentTime) * 1000));
           const k = voice('sine', 105, next, .26, .5, 500, out); k.frequency.exponentialRampToValueAtTime(44, next + .12);
           pad.gain.cancelScheduledValues(next); pad.gain.setValueAtTime(.04, next); pad.gain.linearRampToValueAtTime(.075, next + STEP * 3.4);
+        }
+        // an electric zip at the top of each bar (and a second one half-way through every other bar): a light runs down
+        // a grid line at the same moment (kx.onZap, below)
+        if (s === 0 || (s === 8 && bar % 2 === 1)) {
+          const across = s === 8, z = voice('sawtooth', across ? 2640 : 1760, next, .16, .035, 6000, echo, 5);
+          z.frequency.exponentialRampToValueAtTime(across ? 660 : 330, next + .14);
+          if (kx.onZap) setTimeout(kx.onZap, Math.max(0, (next - ac.currentTime) * 1000), across);
         }
         // a soft clap on beats two and four, and a light hat between the beats
         if (s === 4 || s === 12) hiss(next, .11, .07, 'bandpass', 1500, echo);
@@ -168,6 +189,7 @@
       if (on && !ac) build();
       if (!ac) return;
       playing = on;
+      document.documentElement.classList.toggle('is-music', on); // the grid lights then follow the beat
       soundBtn.setAttribute('aria-pressed', String(on));
       soundBtn.title = on ? 'Soundtrack on' : 'Soundtrack off';
       clearInterval(tick);
@@ -291,16 +313,16 @@
     // the O beats with the soundtrack's kick, and the mascot nods
     kx.onKick = () => {
       if (reduce || !hero.classList.contains('is-lit')) return;
-      if (lens.animate) lens.animate([{ scale: 1.1, filter: 'drop-shadow(0 0 22px #fff) drop-shadow(0 0 70px rgba(25,230,255,.9))' }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
+      if (lens.animate) lens.animate([{ scale: 1.1, filter: 'drop-shadow(0 0 22px #fff) drop-shadow(0 0 70px rgba(255,192,29,.9))' }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
       if (bot && bot.animate) bot.animate([{ translate: '0 0' }, { translate: '0 -5%', offset: .35 }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' });
     };
     // a boop glitches the face, cyan and magenta apart, like a bad signal
     const faceArt = bot && bot.classList.contains('mascot--face') && $('.mascot__dir', bot);
     if (faceArt && faceArt.animate && !reduce) bot.addEventListener('click', () => faceArt.animate([
-      { filter: 'drop-shadow(-8px 0 0 rgba(25,230,255,.85)) drop-shadow(8px 0 0 rgba(255,43,214,.85))', translate: '3px 0' },
-      { filter: 'drop-shadow(6px 0 0 rgba(25,230,255,.8)) drop-shadow(-6px 0 0 rgba(255,43,214,.8))', translate: '-3px 0', offset: .35 },
-      { filter: 'drop-shadow(-3px 0 0 rgba(25,230,255,.6)) drop-shadow(3px 0 0 rgba(255,43,214,.6))', translate: '1px 0', offset: .7 },
-      { filter: 'drop-shadow(0 0 0 rgba(25,230,255,0)) drop-shadow(0 0 0 rgba(255,43,214,0))', translate: '0 0' }], { duration: 380, easing: 'steps(6)' }));
+      { filter: 'drop-shadow(-8px 0 0 rgba(255,192,29,.85)) drop-shadow(8px 0 0 rgba(255,192,29,.85))', translate: '3px 0' },
+      { filter: 'drop-shadow(6px 0 0 rgba(255,192,29,.8)) drop-shadow(-6px 0 0 rgba(255,192,29,.8))', translate: '-3px 0', offset: .35 },
+      { filter: 'drop-shadow(-3px 0 0 rgba(255,192,29,.6)) drop-shadow(3px 0 0 rgba(255,192,29,.6))', translate: '1px 0', offset: .7 },
+      { filter: 'drop-shadow(0 0 0 rgba(255,192,29,0)) drop-shadow(0 0 0 rgba(255,192,29,0))', translate: '0 0' }], { duration: 380, easing: 'steps(6)' }));
     if (!reduce) {
       // the mouse steers the pool of light on the name
       let tx = .5, ty = .5, x = .5, y = .5, raf = 0;
@@ -320,44 +342,26 @@
     }
   }
 
-  /* ---- the speaker hologram: turns slowly by itself, turns to face the mouse, and pulls its layers apart on hover or tap ---- */
-  const holo = $('#holo');
-  if (holo) {
-    const tilt = $('.holo__tilt', holo);
-    let gt = 0;
-    const glitch = () => {
-      if (reduce) return;
-      holo.classList.remove('is-glitching'); void holo.offsetWidth; holo.classList.add('is-glitching');
-      clearTimeout(gt); gt = setTimeout(() => holo.classList.remove('is-glitching'), 560);
+  /* ---- the portrait: the colour photograph shows inside a soft pool that trails the pointer; a tap shows or hides all of it ---- */
+  const draw = $('#draw');
+  if (draw && $('.draw__colour', draw)) {
+    const pic = $('.draw__pic', draw);
+    // the pool trails the pointer: each frame it closes a fraction of the gap, so it glides and settles
+    let tx = 50, ty = 50, cx = 50, cy = 50, raf = 0;
+    const put = () => { draw.style.setProperty('--rx', cx.toFixed(1) + '%'); draw.style.setProperty('--ry', cy.toFixed(1) + '%'); };
+    const step = () => {
+      cx += (tx - cx) * .14; cy += (ty - cy) * .14; put();
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .1 ? requestAnimationFrame(step) : 0;
     };
-    let px = 0, py = 0, over = false, rx = -10, ry = -16, raf = 0, on = false;
-    const frame = now => {
-      raf = requestAnimationFrame(frame);
-      const t = now / 1000;
-      const wantY = over ? px * 22 : Math.sin(t * 0.42) * 18;
-      const wantX = over ? -10 - py * 12 : -10 + Math.sin(t * 0.29) * 2.5;
-      rx += (wantX - rx) * 0.07; ry += (wantY - ry) * 0.07;
-      tilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    const aim = (e, jump) => {
+      const r = pic.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 100; ty = ((e.clientY - r.top) / r.height) * 100;
+      if (jump || reduce) { cx = tx; cy = ty; put(); } else if (!raf) raf = requestAnimationFrame(step);
     };
-    if (!reduce) {
-      new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting && !on) { on = true; raf = requestAnimationFrame(frame); }
-        else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
-      })).observe(holo);
-      // a finger steers it too: press and slide sideways to turn it, let go and it drifts again
-      holo.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') over = true; });
-      ['pointerup', 'pointercancel'].forEach(k => holo.addEventListener(k, e => { if (e.pointerType !== 'mouse') over = false; }));
-      holo.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' && !over) return;
-        const r = holo.getBoundingClientRect();
-        px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-        py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      });
-    }
-    holo.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; over = true; holo.classList.add('is-open'); glitch(); });
-    holo.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; over = false; holo.classList.remove('is-open'); });
-    // a finger cannot hover: a tap opens the layers, the next tap closes them (a scroll that starts here ends in pointercancel, not pointerup)
-    holo.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') return; holo.classList.toggle('is-open'); glitch(); });
+    draw.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; aim(e, !draw.classList.contains('is-peek')); draw.classList.add('is-peek'); });
+    draw.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') draw.classList.remove('is-peek'); });
+    // a finger cannot hover (a scroll that starts here ends in pointercancel, not pointerup)
+    draw.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') return; aim(e, true); draw.classList.toggle('is-peek-all'); });
   }
 
   /* ---- the mascot: turns its head toward the pointer, reacts when booped (after page-mascot's component) ---- */
