@@ -37,7 +37,7 @@
   const endIntro = () => { intro.classList.add('is-done'); try { sessionStorage.setItem('kx-intro', '1'); } catch (e) {} };
   if (!intro || seen || reduce) { intro && intro.classList.add('is-done'); }
   else {
-    const t = setTimeout(endIntro, 1700);
+    const t = setTimeout(endIntro, 1000);
     const skip = () => { clearTimeout(t); endIntro(); };
     intro.addEventListener('click', skip, { once: true });
     addEventListener('keydown', skip, { once: true });
@@ -63,7 +63,15 @@
     nowN.textContent = String(i + 1).padStart(2, '0');
     nowT.textContent = s.dataset.slide;
     navLinks.forEach(a => { if (a.hash === '#' + s.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    // the address follows the slide, so a copied link opens on it
+    if (settled && !/^#work\//.test(location.hash) && !document.querySelector('dialog[open]')) {
+      const want = i ? '#' + s.id : '';
+      if (location.hash !== want) history.replaceState(history.state, '', location.pathname + location.search + want);
+    }
   };
+  // not before the page has gone to the slide its own address names
+  let settled = false;
+  setTimeout(() => { settled = true; }, 1500);
   const watcher = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) setNow(slides.indexOf(e.target));
   }), { rootMargin: '-45% 0px -50% 0px' });
@@ -204,10 +212,10 @@
       }
     };
     const remember = v => { try { localStorage.setItem('kx-sound', v); } catch (e) {} };
-    let wanted = true;
-    try { wanted = localStorage.getItem('kx-sound') !== 'off'; } catch (e) {}
+    let wanted = false;
+    try { wanted = localStorage.getItem('kx-sound') === 'on'; } catch (e) {}
     soundBtn.addEventListener('click', () => { play(!playing); remember(playing ? 'on' : 'off'); });
-    // on by default: the first click, tap or key anywhere starts it (a press on the switch itself is left to the switch)
+    // off until asked for; once switched on it comes back on later visits, with the first click, tap or key
     if (wanted) {
       // browsers that already trust the site let it start with the page; the others wait for the first press
       try { build(); const go = () => { if (ac.state === 'running' && !playing && !document.hidden) play(true); }; go(); setTimeout(go, 400); } catch (e) {}
@@ -669,16 +677,16 @@
     if (!live || !('IntersectionObserver' in window)) return;
     const frame = document.getElementById('live-frame'), tabs = [...live.querySelectorAll('.live__tabs button')];
     const nameEl = document.getElementById('live-name'), kindEl = document.getElementById('live-kind'), replay = document.getElementById('live-replay');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = 8000;
-    let data = null, at = 0, stage = null, seen = false, auto = !still, timer = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let data = null, at = 0, stage = null, seen = false;
     const fit = () => { if (stage) stage.style.setProperty('--s', (frame.clientWidth / 1920).toFixed(5)); };
     const promptEl = document.getElementById('live-prompt');
     let run = 0, typer = 0;
-    const PHASES = ['is-prompt', 'is-photo', 'is-play', 'is-auto'];
+    const PHASES = ['is-prompt', 'is-photo', 'is-play'];
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const play = async () => {
       const me = ++run, d = data[at];
-      clearTimeout(timer); clearInterval(typer);
+      clearInterval(typer);
       live.classList.remove(...PHASES);
       promptEl.textContent = '';
       void live.offsetWidth;
@@ -695,7 +703,6 @@
         if (me !== run) return;
       } else live.classList.add('is-photo');
       live.classList.add('is-play');
-      if (auto) { live.classList.add('is-auto'); timer = setTimeout(() => show((at + 1) % data.length), HOLD); }
     };
     const show = i => {
       const d = data[i]; at = i;
@@ -714,20 +721,47 @@
       play();
     };
     const start = () => fetch('assets/photo/live.json').then(r => r.json()).then(list => {
-      data = list; live.classList.add('is-js'); live.style.setProperty('--hold', HOLD + 'ms');
+      data = list; live.classList.add('is-js');
       replay.hidden = false;
       new ResizeObserver(fit).observe(frame);
       show(0);
       new IntersectionObserver(es => {
         const on = es[0].isIntersecting;
         if (on && !seen) { seen = true; play(); }
-        else if (!on && seen) { seen = false; run++; clearTimeout(timer); clearInterval(typer); live.classList.remove(...PHASES); }
+        else if (!on && seen) { seen = false; run++; clearInterval(typer); live.classList.remove(...PHASES); }
       }, { threshold: .35 }).observe(frame);
-      tabs.forEach((b, k) => b.addEventListener('click', () => { auto = false; show(k); }));
-      replay.addEventListener('click', () => { auto = false; play(); });
+      tabs.forEach((b, k) => b.addEventListener('click', () => show(k)));
+      replay.addEventListener('click', play);
       frame.addEventListener('click', () => { if (kx.openWork) kx.openWork('photo', data[at].at, tabs[at]); });
     }).catch(() => {});
     const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '900px 0px' });
     near.observe(live);
+  })();
+  // ---------- the card: "Hire me" lands on it, and the address can be copied ----------
+  (() => {
+    const card = document.querySelector('.bcard'), copy = document.querySelector('.bcard__copy');
+    if (!card) return;
+    document.addEventListener('click', e => {
+      if (!e.target.closest('a[href="#thanks"]')) return;
+      card.classList.remove('is-called'); void card.offsetWidth; card.classList.add('is-called');
+    });
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener('click', () => navigator.clipboard.writeText(copy.dataset.copy).then(() => {
+        copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+      }).catch(() => {}));
+    }
+  })();
+  // ---------- small screens: the presenter bar steps aside while the page moves down ----------
+  (() => {
+    const bar = document.querySelector('.presenter');
+    if (!bar) return;
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 8) return;
+      bar.classList.toggle('is-away', y > last && y > 200);
+      last = y;
+    }, { passive: true });
   })();
 })();
