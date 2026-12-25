@@ -651,7 +651,7 @@
       const a = e.target.closest('[data-work]');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      open(a.dataset.work, 0, a);
+      open(a.dataset.work, +a.dataset.at || 0, a);
     });
     // the back button closes the viewer; a #work/<id> link opens it
     const fromHash = () => (location.hash.match(/^#work\/(\w+)$/) || [])[1];
@@ -663,4 +663,71 @@
     const first = fromHash();
     if (first && works[first]) open(first, 0, $(`[data-work="${first}"]`), true);
   }
+  // ---------- photorealistic templates: a live slide whose points build in ----------
+  (() => {
+    const live = document.getElementById('live');
+    if (!live || !('IntersectionObserver' in window)) return;
+    const frame = document.getElementById('live-frame'), tabs = [...live.querySelectorAll('.live__tabs button')];
+    const nameEl = document.getElementById('live-name'), kindEl = document.getElementById('live-kind'), replay = document.getElementById('live-replay');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = 8000;
+    let data = null, at = 0, stage = null, seen = false, auto = !still, timer = 0;
+    const fit = () => { if (stage) stage.style.setProperty('--s', (frame.clientWidth / 1920).toFixed(5)); };
+    const promptEl = document.getElementById('live-prompt');
+    let run = 0, typer = 0;
+    const PHASES = ['is-prompt', 'is-photo', 'is-play', 'is-auto'];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const play = async () => {
+      const me = ++run, d = data[at];
+      clearTimeout(timer); clearInterval(typer);
+      live.classList.remove(...PHASES);
+      promptEl.textContent = '';
+      void live.offsetWidth;
+      if (!seen) return;
+      if (!still) {
+        // 1 the prompt is typed, 2 the photo arrives, 3 the points build
+        live.classList.add('is-prompt');
+        const text = d.prompt || ''; let n = 0;
+        typer = setInterval(() => { n += 3; promptEl.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typer); }, 30);
+        await wait(text.length * 10 + 700);
+        if (me !== run) return;
+        live.classList.add('is-photo');
+        await wait(1100);
+        if (me !== run) return;
+      } else live.classList.add('is-photo');
+      live.classList.add('is-play');
+      if (auto) { live.classList.add('is-auto'); timer = setTimeout(() => show((at + 1) % data.length), HOLD); }
+    };
+    const show = i => {
+      const d = data[i]; at = i;
+      const el = document.createElement('div');
+      el.className = 'stage ' + d.cls; el.style.cssText = d.style;
+      el.innerHTML = '<div class="bg" style="background-image:url(assets/photo/bg-' + d.id + '.webp)"></div>' + d.html;
+      el.querySelectorAll('[data-node]').forEach(n => n.style.setProperty('--n', n.dataset.node));
+      const lines = [...el.querySelectorAll('.lines > *')], per = {};
+      lines.forEach(l => { (per[l.tagName] = per[l.tagName] || []).push(l); });
+      Object.values(per).forEach(g => g.forEach((l, k) => l.style.setProperty('--n', Math.floor(k * d.nodes / g.length))));
+      if (stage) stage.remove();
+      stage = el; frame.append(el); fit();
+      nameEl.textContent = d.name; kindEl.textContent = d.kind + ' \u00b7 ' + d.nodes + ' nodes';
+      tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      new Image().src = 'assets/photo/bg-' + data[(i + 1) % data.length].id + '.webp';
+      play();
+    };
+    const start = () => fetch('assets/photo/live.json').then(r => r.json()).then(list => {
+      data = list; live.classList.add('is-js'); live.style.setProperty('--hold', HOLD + 'ms');
+      replay.hidden = false;
+      new ResizeObserver(fit).observe(frame);
+      show(0);
+      new IntersectionObserver(es => {
+        const on = es[0].isIntersecting;
+        if (on && !seen) { seen = true; play(); }
+        else if (!on && seen) { seen = false; run++; clearTimeout(timer); clearInterval(typer); live.classList.remove(...PHASES); }
+      }, { threshold: .35 }).observe(frame);
+      tabs.forEach((b, k) => b.addEventListener('click', () => { auto = false; show(k); }));
+      replay.addEventListener('click', () => { auto = false; play(); });
+      frame.addEventListener('click', () => { if (kx.openWork) kx.openWork('photo', data[at].at, tabs[at]); });
+    }).catch(() => {});
+    const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '900px 0px' });
+    near.observe(live);
+  })();
 })();
