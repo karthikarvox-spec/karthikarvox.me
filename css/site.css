@@ -872,3 +872,4 @@ html.is-viewing { overflow: hidden; }
 }
 .hero__socials { display: flex; gap: 16px; }
 .facts .link { color: var(--ink); background-size: 100% 1px; }
+[hidden] { display: none !important; }

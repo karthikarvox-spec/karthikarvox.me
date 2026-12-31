@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Figtree:wght@400;500;600&family=Chakra+Petch:wght@600;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=96">
+<link rel="stylesheet" href="css/site.css?v=97">
 <script>var d=document.documentElement;d.classList.add('js');if(matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches)d.classList.add('orbit-3d')</script>
 </head>
 <body>
@@ -55,7 +55,7 @@
     <span>K<b class="art">art</b>hikeyan S</span>
   </a>
   <nav class="top__nav" aria-label="Slides">
-    <a href="#decks">Decks</a>
+    <a href="#decks" hidden>Decks</a>
     <a href="#brands">Brands</a>
     <a href="#system">System</a>
     <a href="#journey">Journey</a>
@@ -77,7 +77,7 @@
       <p>Senior presentation and visual designer in Bengaluru. Ten years building pitch decks, template systems and AI-assisted design workflows, today at Presentations.ai.</p>
       <p class="hero__open">Open to senior presentation, visual design and design-system roles. Remote or hybrid, one month notice.</p>
       <div class="actions">
-        <a class="btn" href="#decks">See my decks</a>
+        <a class="btn" href="#brands">See my work</a>
         <a class="btn btn--ghost" href="assets/Karthikeyan-S-Resume.pdf" download>Download CV</a>
         <a class="link" href="mailto:karthikarvox@gmail.com">karthikarvox@gmail.com</a>
         <span class="hero__socials"><a class="link" href="https://www.linkedin.com/in/karthikarvox" rel="me">LinkedIn</a><a class="link" href="https://www.behance.net/Karthikarvox" rel="me">Behance</a></span>
@@ -126,7 +126,8 @@
   </section>
 
   <!-- 03 DECKS -->
-  <section class="slide decks" id="decks" data-slide="Decks" aria-labelledby="decks-h">
+  <!-- hidden for now: take "hidden" off this section, the Decks link in the top bar and restore the hero button to bring it back -->
+  <section class="slide decks" id="decks" data-slide="Decks" aria-labelledby="decks-h" hidden>
     <!-- the slide ring: 24 real slides in 3D, turned by the scroll (Three.js, GSAP ScrollTrigger, Lenis) -->
     <div class="orbit" id="orbit">
       <div class="orbit__stage">
@@ -282,7 +283,8 @@
         <li data-build><b>Validate</b><span>Tools render each template live and test it before release.</span></li>
       </ol>
     </div>
-    <div class="wrap">
+    <!-- hidden for now: take "hidden" off to bring the photorealistic templates back -->
+    <div class="wrap" hidden>
       <div class="scenes" data-build>
         <div class="scenes__head">
           <h3>Photorealistic templates</h3>
@@ -444,7 +446,7 @@
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/site.js?v=49" defer></script>
-<script type="module" src="js/orbit.js?v=7"></script>
+<script src="js/site.js?v=50" defer></script>
+<script type="module" src="js/orbit.js?v=8"></script>
 </body>
 </html>

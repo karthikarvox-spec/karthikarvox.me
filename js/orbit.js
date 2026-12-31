@@ -14,7 +14,7 @@ const ease = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t *
 const mix = (a, b, t) => a + (b - a) * t;
 const pad = (n, l) => String(n).padStart(l, '0');
 
-if (orbit && html.classList.contains('orbit-3d')) {
+if (orbit && !orbit.closest('[hidden]') && html.classList.contains('orbit-3d')) {
   start().catch(err => { console.warn('slide ring:', err); fallBack(); });
 }
 

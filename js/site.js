@@ -44,7 +44,10 @@
   }
 
   /* ---- builds: number each slide's parts so they arrive in order ---- */
-  const slides = $$('[data-slide]');
+  // a slide marked hidden is out of the deck: the rest are numbered again, on their labels and in the presenter bar
+  const slides = $$('[data-slide]').filter(s => !s.hidden);
+  slides.forEach((s, i) => { const n = $('.slide-no b', s); if (n) n.textContent = String(i + 1).padStart(2, '0'); });
+  { const of = $('.presenter__now span'); if (of) of.textContent = '/ ' + String(slides.length).padStart(2, '0'); }
   slides.forEach(s => $$('[data-build]', s).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8))));
   const builder = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('is-built'); builder.unobserve(e.target); }
